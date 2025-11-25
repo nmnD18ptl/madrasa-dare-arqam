@@ -1,0 +1,3805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Assignment - Units 4 & 5</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Patrick+Hand&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Patrick Hand', 'Kalam', cursive;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #f8f9fa;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .page {
+            background: white;
+            padding: 60px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 5px solid #3498db;
+        }
+        
+        h1 {
+            font-family: 'Kalam', cursive;
+            font-size: 42px;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            text-decoration: underline;
+            text-decoration-color: #3498db;
+            text-underline-offset: 8px;
+        }
+        
+        h2 {
+            font-family: 'Kalam', cursive;
+            font-size: 32px;
+            color: #e74c3c;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            font-family: 'Kalam', cursive;
+            font-size: 24px;
+            color: #16a085;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            font-family: 'Kalam', cursive;
+            font-size: 20px;
+            color: #8e44ad;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .question {
+            background: #ecf0f1;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+            border-radius: 5px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .answer {
+            margin: 15px 0 30px 20px;
+            font-size: 18px;
+            line-height: 1.9;
+        }
+        
+        .algorithm {
+            background: #fff3cd;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .step {
+            background: #d1ecf1;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+            border-radius: 5px;
+        }
+        
+        .diagram {
+            margin: 25px auto;
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border: 2px dashed #6c757d;
+            border-radius: 10px;
+        }
+        
+        .box {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 5px;
+            border: 2px solid #333;
+            background: #fff;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .highlight {
+            background: #ffffcc;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .note {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+        
+        th, td {
+            border: 2px solid #333;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        
+        ul, ol {
+            margin-left: 40px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+        
+        .complexity {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+    <h1>Data Structures and Algorithms</h1>
+    <h1>Assignment: Units 4 & 5</h1>
+    <div style="text-align: center; margin-top: 30px; font-size: 20px;">
+        <p><strong>UNIT 4:</strong> Decrease-and-Conquer & Divide-and-Conquer</p>
+        <p><strong>UNIT 5:</strong> Greedy Technique & Computational Problems</p>
+    </div>
+</div>
+
+<!-- UNIT 4 STARTS -->
+<div class="page">
+    <h2>UNIT 4: Decrease-and-Conquer & Divide-and-Conquer</h2>
+    
+    <h3>2 MARKS QUESTIONS</h3>
+    
+    <div class="question">Q1. What is decrease-and-conquer strategy?</div>
+    <div class="answer">
+        <p><strong>Answer:</strong> Decrease-and-conquer is an algorithmic strategy that solves a problem by:</p>
+        <ul>
+            <li><strong>Decreasing</strong> the problem to a smaller instance of the same problem</li>
+            <li><strong>Conquering</strong> the smaller instance by solving it</li>
+            <li><strong>Extending</strong> the solution of the smaller instance to the original problem</li>
+        </ul>
+        <p>The problem size is reduced by a constant or constant factor in each iteration. Examples include Insertion Sort, Binary Search, and finding GCD using Euclid's algorithm.</p>
+    </div>
+    
+    <div class="question">Q2. Define Insertion Sort.</div>
+    <div class="answer">
+        <p><strong>Answer:</strong> Insertion Sort is a simple sorting algorithm that builds the final sorted array one element at a time. It works similarly to how we sort playing cards in our hands.</p>
+        <p><strong>Key Points:</strong></p>
+        <ul>
+            <li>Divides the array into sorted and unsorted regions</li>
+            <li>Takes elements from unsorted region and inserts them at correct position in sorted region</li>
+            <li>Time Complexity: O(n²) worst case, O(n) best case</li>
+            <li>Space Complexity: O(1) - in-place sorting</li>
+            <li>Stable sorting algorithm</li>
+        </ul>
+    </div>
+    
+    <div class="question">Q3. What is Topological Sorting?</div>
+    <div class="answer">
+        <p><strong>Answer:</strong> Topological Sorting is a linear ordering of vertices in a Directed Acyclic Graph (DAG) such that for every directed edge u → v, vertex u comes before v in the ordering.</p>
+        <p><strong>Applications:</strong></p>
+        <ul>
+            <li>Task scheduling with dependencies</li>
+            <li>Build systems (compile order)</li>
+            <li>Course prerequisite planning</li>
+        </ul>
+        <p><strong>Note:</strong> Topological sorting is only possible for DAGs (Directed Acyclic Graphs).</p>
+    </div>
+    
+    <div class="question">Q4. What is Divide-and-Conquer?</div>
+    <div class="answer">
+        <p><strong>Answer:</strong> Divide-and-Conquer is an algorithm design paradigm that works by recursively breaking down a problem into sub-problems of the same type.</p>
+        <p><strong>Three Steps:</strong></p>
+        <ol>
+            <li><strong>Divide:</strong> Break the problem into smaller sub-problems</li>
+            <li><strong>Conquer:</strong> Solve the sub-problems recursively</li>
+            <li><strong>Combine:</strong> Merge solutions of sub-problems to get final solution</li>
+        </ol>
+        <p><strong>Examples:</strong> Merge Sort, Quick Sort, Binary Search, Strassen's Matrix Multiplication</p>
+    </div>
+    
+    <div class="question">Q5. Define Binary Search.</div>
+    <div class="answer">
+        <p><strong>Answer:</strong> Binary Search is an efficient searching algorithm that finds the position of a target value within a <span class="highlight">sorted array</span>.</p>
+        <p><strong>Working:</strong></p>
+        <ul>
+            <li>Compares target with middle element</li>
+            <li>If target matches middle, return position</li>
+            <li>If target < middle, search left half</li>
+            <li>If target > middle, search right half</li>
+        </ul>
+        <p><strong>Time Complexity:</strong> O(log n)</p>
+        <p><strong>Prerequisite:</strong> Array must be sorted</p>
+    </div>
+    
+    <div class="question">Q6. What is a Binary Tree traversal?</div>
+    <div class="answer">
+        <p><strong>Answer:</strong> Binary Tree Traversal is the process of visiting each node in a binary tree exactly once in a specific order.</p>
+        <p><strong>Three main traversal methods:</strong></p>
+        <ol>
+            <li><strong>Preorder:</strong> Root → Left → Right</li>
+            <li><strong>Inorder:</strong> Left → Root → Right</li>
+            <li><strong>Postorder:</strong> Left → Right → Root</li>
+        </ol>
+        <p><strong>Additional:</strong> Level-order traversal (Breadth-First Search)</p>
+    </div>
+</div>
+
+<div class="page">
+    <h3>5 MARKS QUESTIONS</h3>
+    
+    <div class="question">Q1. Explain Insertion Sort with an example.</div>
+    <div class="answer">
+        <h4>INSERTION SORT - DETAILED EXPLANATION</h4>
+        
+        <p><strong>Concept:</strong> Insertion Sort builds a sorted array one element at a time by repeatedly taking an element from the unsorted portion and inserting it into its correct position in the sorted portion.</p>
+        
+        <h4>Algorithm:</h4>
+        <div class="algorithm">
+ALGORITHM InsertionSort(A[0..n-1])
+// Sorts array A[0..n-1] by insertion sort
+// Input: Array A[0..n-1] of n orderable elements
+// Output: Array A[0..n-1] sorted in ascending order
+
+for i ← 1 to n-1 do
+    key ← A[i]
+    j ← i - 1
+    while j ≥ 0 and A[j] > key do
+        A[j+1] ← A[j]
+        j ← j - 1
+    A[j+1] ← key
+        </div>
+        
+        <h4>Example: Sort [5, 2, 4, 6, 1, 3]</h4>
+        
+        <div class="step">
+            <strong>Initial Array:</strong> [5, 2, 4, 6, 1, 3]
+            <p>First element (5) is considered sorted</p>
+        </div>
+        
+        <div class="step">
+            <strong>Pass 1: (i=1, key=2)</strong><br>
+            Compare 2 with sorted portion [5]<br>
+            2 < 5, so insert 2 before 5<br>
+            Array: <span class="highlight">[2, 5]</span>, 4, 6, 1, 3
+        </div>
+        
+        <div class="step">
+            <strong>Pass 2: (i=2, key=4)</strong><br>
+            Compare 4 with sorted portion [2, 5]<br>
+            2 < 4 < 5, so insert 4 between 2 and 5<br>
+            Array: <span class="highlight">[2, 4, 5]</span>, 6, 1, 3
+        </div>
+        
+        <div class="step">
+            <strong>Pass 3: (i=3, key=6)</strong><br>
+            Compare 6 with sorted portion [2, 4, 5]<br>
+            6 > 5, already in correct position<br>
+            Array: <span class="highlight">[2, 4, 5, 6]</span>, 1, 3
+        </div>
+        
+        <div class="step">
+            <strong>Pass 4: (i=4, key=1)</strong><br>
+            Compare 1 with sorted portion [2, 4, 5, 6]<br>
+            1 < 2, so insert 1 at beginning<br>
+            Array: <span class="highlight">[1, 2, 4, 5, 6]</span>, 3
+        </div>
+        
+        <div class="step">
+            <strong>Pass 5: (i=5, key=3)</strong><br>
+            Compare 3 with sorted portion [1, 2, 4, 5, 6]<br>
+            2 < 3 < 4, so insert 3 between 2 and 4<br>
+            Array: <span class="highlight">[1, 2, 3, 4, 5, 6]</span> ✓
+        </div>
+        
+        <h4>Complexity Analysis:</h4>
+        <div class="complexity">
+            <p><strong>Time Complexity:</strong></p>
+            <p>Best Case: O(n) - when array is already sorted</p>
+            <p>Average Case: O(n²)</p>
+            <p>Worst Case: O(n²) - when array is reverse sorted</p>
+            <p><strong>Space Complexity:</strong> O(1) - in-place sorting</p>
+        </div>
+        
+        <h4>Advantages:</h4>
+        <ul>
+            <li>Simple implementation</li>
+            <li>Efficient for small data sets</li>
+            <li>Stable sorting algorithm</li>
+            <li>In-place sorting (requires O(1) extra space)</li>
+            <li>Online algorithm (can sort data as it receives it)</li>
+        </ul>
+    </div>
+    
+    <div class="question">Q2. Explain the concept of Divide-and-Conquer with any one example.</div>
+    <div class="answer">
+        <h4>DIVIDE-AND-CONQUER STRATEGY</h4>
+        
+        <p><strong>Concept:</strong> Divide-and-Conquer is a problem-solving paradigm that works by recursively breaking down a problem into sub-problems until they become simple enough to solve directly.</p>
+        
+        <h4>Three Main Steps:</h4>
+        <ol>
+            <li><strong>DIVIDE:</strong> Break the problem into several smaller sub-problems of the same type</li>
+            <li><strong>CONQUER:</strong> Solve the sub-problems recursively. If small enough, solve directly</li>
+            <li><strong>COMBINE:</strong> Combine the solutions of sub-problems into the solution for the original problem</li>
+        </ol>
+        
+        <h4>Example: Binary Search</h4>
+        
+        <p><strong>Problem:</strong> Find if element 25 exists in sorted array [5, 12, 17, 23, 25, 29, 31, 38]</p>
+        
+        <div class="step">
+            <strong>Initial Array:</strong> [5, 12, 17, 23, 25, 29, 31, 38]<br>
+            Target = 25<br>
+            low = 0, high = 7
+        </div>
+        
+        <div class="step">
+            <strong>Step 1: DIVIDE</strong><br>
+            mid = (0 + 7) / 2 = 3<br>
+            A[3] = 23<br>
+            <div class="diagram">
+                <div class="box">5</div>
+                <div class="box">12</div>
+                <div class="box">17</div>
+                <div class="box" style="background: #ffc107;">23</div>
+                <div class="box">25</div>
+                <div class="box">29</div>
+                <div class="box">31</div>
+                <div class="box">38</div>
+            </div>
+            Compare: 25 > 23, so search right half
+        </div>
+        
+        <div class="step">
+            <strong>Step 2: DIVIDE (Right half)</strong><br>
+            New range: [25, 29, 31, 38]<br>
+            low = 4, high = 7, mid = (4 + 7) / 2 = 5<br>
+            A[5] = 29<br>
+            <div class="diagram">
+                <div class="box">25</div>
+                <div class="box" style="background: #ffc107;">29</div>
+                <div class="box">31</div>
+                <div class="box">38</div>
+            </div>
+            Compare: 25 < 29, so search left half
+        </div>
+        
+        <div class="step">
+            <strong>Step 3: CONQUER</strong><br>
+            New range: [25]<br>
+            low = 4, high = 4, mid = 4<br>
+            A[4] = 25<br>
+            <div class="diagram">
+                <div class="box" style="background: #28a745; color: white;">25 ✓</div>
+            </div>
+            Found! Return index 4
+        </div>
+        
+        <div class="algorithm">
+ALGORITHM BinarySearch(A[0..n-1], key)
+// Searches for key in sorted array A
+// Input: Sorted array A and search key
+// Output: Index of key or -1 if not found
+
+left ← 0
+right ← n - 1
+while left ≤ right do
+    mid ← (left + right) / 2
+    if A[mid] = key
+        return mid
+    else if key < A[mid]
+        right ← mid - 1
+    else
+        left ← mid + 1
+return -1
+        </div>
+        
+        <h4>Divide-and-Conquer Analysis:</h4>
+        <ul>
+            <li><strong>DIVIDE:</strong> Calculate middle, compare with target</li>
+            <li><strong>CONQUER:</strong> Recursively search appropriate half</li>
+            <li><strong>COMBINE:</strong> No combination needed (direct result)</li>
+        </ul>
+        
+        <div class="complexity">
+            <p><strong>Time Complexity:</strong> O(log n)</p>
+            <p><strong>Space Complexity:</strong> O(1) iterative, O(log n) recursive</p>
+        </div>
+        
+        <h4>Other Examples of Divide-and-Conquer:</h4>
+        <ul>
+            <li>Merge Sort</li>
+            <li>Quick Sort</li>
+            <li>Strassen's Matrix Multiplication</li>
+            <li>Karatsuba Algorithm for multiplication</li>
+            <li>Closest Pair of Points</li>
+        </ul>
+    </div>
+    
+    <div class="question">Q3. Write the algorithm for Merge Sort.</div>
+    <div class="answer">
+        <h4>MERGE SORT ALGORITHM</h4>
+        
+        <p><strong>Overview:</strong> Merge Sort is a divide-and-conquer algorithm that divides the array into two halves, recursively sorts them, and then merges the sorted halves.</p>
+        
+        <h4>Main Algorithm:</h4>
+        <div class="algorithm">
+ALGORITHM MergeSort(A[low..high])
+// Sorts array A[low..high] by recursive mergesort
+// Input: Array A[low..high] of orderable elements
+// Output: Array A[low..high] sorted in ascending order
+
+if low < high
+    mid ← ⌊(low + high) / 2⌋
+    MergeSort(A[low..mid])          // Sort left half
+    MergeSort(A[mid+1..high])       // Sort right half
+    Merge(A[low..mid..high])        // Merge sorted halves
+        </div>
+        
+        <h4>Merge Procedure:</h4>
+        <div class="algorithm">
+ALGORITHM Merge(A[low..mid..high])
+// Merges two sorted subarrays into one sorted array
+// Input: Subarrays A[low..mid] and A[mid+1..high]
+// Output: Merged sorted array A[low..high]
+
+n1 ← mid - low + 1
+n2 ← high - mid
+
+// Create temporary arrays
+Create arrays L[0..n1-1] and R[0..n2-1]
+
+// Copy data to temporary arrays
+for i ← 0 to n1-1 do
+    L[i] ← A[low + i]
+for j ← 0 to n2-1 do
+    R[j] ← A[mid + 1 + j]
+
+// Merge temporary arrays back into A[low..high]
+i ← 0        // Initial index of L
+j ← 0        // Initial index of R
+k ← low      // Initial index of merged array
+
+while i < n1 and j < n2 do
+    if L[i] ≤ R[j]
+        A[k] ← L[i]
+        i ← i + 1
+    else
+        A[k] ← R[j]
+        j ← j + 1
+    k ← k + 1
+
+// Copy remaining elements of L[], if any
+while i < n1 do
+    A[k] ← L[i]
+    i ← i + 1
+    k ← k + 1
+
+// Copy remaining elements of R[], if any
+while j < n2 do
+    A[k] ← R[j]
+    j ← j + 1
+    k ← k + 1
+        </div>
+        
+        <h4>Working Mechanism:</h4>
+        <ol>
+            <li><strong>Divide Phase:</strong> Recursively divide array into halves until size is 1</li>
+            <li><strong>Conquer Phase:</strong> Single elements are already sorted</li>
+            <li><strong>Merge Phase:</strong> Merge sorted subarrays bottom-up</li>
+        </ol>
+        
+        <h4>Key Characteristics:</h4>
+        <ul>
+            <li><strong>Stable:</strong> Maintains relative order of equal elements</li>
+            <li><strong>Not In-Place:</strong> Requires O(n) extra space</li>
+            <li><strong>Recursive:</strong> Uses divide-and-conquer paradigm</li>
+            <li><strong>Consistent Performance:</strong> Always O(n log n)</li>
+        </ul>
+        
+        <div class="complexity">
+            <p><strong>Time Complexity:</strong> O(n log n) - Best, Average, and Worst Case</p>
+            <p><strong>Space Complexity:</strong> O(n) - for temporary arrays</p>
+            <p><strong>Recurrence Relation:</strong> T(n) = 2T(n/2) + O(n)</p>
+        </div>
+        
+        <h4>Advantages:</h4>
+        <ul>
+            <li>Guaranteed O(n log n) performance</li>
+            <li>Stable sorting algorithm</li>
+            <li>Good for sorting linked lists</li>
+            <li>Predictable performance (no worst case degradation)</li>
+        </ul>
+        
+        <h4>Disadvantages:</h4>
+        <ul>
+            <li>Requires extra space O(n)</li>
+            <li>Slower than Quick Sort in practice for arrays</li>
+            <li>Not adaptive (doesn't take advantage of existing order)</li>
+        </ul>
+    </div>
+    
+    <div class="question">Q4. Explain Preorder, Inorder, and Postorder traversal.</div>
+    <div class="answer">
+        <h4>BINARY TREE TRAVERSALS</h4>
+        
+        <p><strong>Tree Traversal</strong> is the process of visiting each node in a tree data structure exactly once in a specific order.</p>
+        
+        <h4>Sample Binary Tree:</h4>
+        <div class="diagram">
+            <svg width="400" height="250" xmlns="http://www.w3.org/2000/svg">
+                <!-- Tree structure -->
+                <!-- Root -->
+                <circle cx="200" cy="40" r="25" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                <text x="200" y="48" text-anchor="middle" fill="white" font-size="20" font-weight="bold">1</text>
+                
+                <!-- Level 2 -->
+                <line x1="200" y1="65" x2="120" y2="110" stroke="#2c3e50" stroke-width="2"/>
+                <circle cx="120" cy="110" r="25" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                <text x="120" y="118" text-anchor="middle" fill="white" font-size="20" font-weight="bold">2</text>
+                
+                <line x1="200" y1="65" x2="280" y2="110" stroke="#2c3e50" stroke-width="2"/>
+                <circle cx="280" cy="110" r="25" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                <text x="280" y="118" text-anchor="middle" fill="white" font-size="20" font-weight="bold">3</text>
+                
+                <!-- Level 3 -->
+                <line x1="120" y1="135" x2="70" y2="180" stroke="#2c3e50" stroke-width="2"/>
+                <circle cx="70" cy="180" r="25" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                <text x="70" y="188" text-anchor="middle" fill="white" font-size="20" font-weight="bold">4</text>
+                
+                <line x1="120" y1="135" x2="170" y2="180" stroke="#2c3e50" stroke-width="2"/>
+                <circle cx="170" cy="180" r="25" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                <text x="170" y="188" text-anchor="middle" fill="white" font-size="20" font-weight="bold">5</text>
+                
+                <line x1="280" y1="135" x2="230" y2="180" stroke="#2c3e50" stroke-width="2"/>
+                <circle cx="230" cy="180" r="25" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                <text x="230" y="188" text-anchor="middle" fill="white" font-size="20" font-weight="bold">6</text>
+                
+                <line x1="280" y1="135" x2="330" y2="180" stroke="#2c3e50" stroke-width="2"/>
+                <circle cx="330" cy="180" r="25" fill="#3498db" stroke="#2c3e50" stroke-width="2"/>
+                <text x="330" y="188" text-anchor="middle" fill="white" font-size="20" font-weight="bold">7</text>
+            </svg>
+        </div>
+        
+        <h4>1. PREORDER TRAVERSAL (Root → Left → Right)</h4>
+        <div class="algorithm">
+ALGORITHM Preorder(node)
+// Performs preorder traversal of binary tree
+// Input: Root node of binary tree
+// Output: Visits nodes in preorder sequence
+
+if node is not NULL
+    Visit(node)              // Process current node
+    Preorder(node.left)      // Traverse left subtree
+    Preorder(node.right)     // Traverse right subtree
+        </div>
+        
+        <div class="step">
+            <strong>Execution Order:</strong><br>
+            1. Visit Root (1)<br>
+            2. Visit Left Subtree: Root(2) → 4 → 5<br>
+            3. Visit Right Subtree: Root(3) → 6 → 7<br>
+            <br>
+            <span class="highlight">Preorder Result: 1, 2, 4, 5, 3, 6, 7</span>
+        </div>
+        
+        <p><strong>Applications:</strong></p>
+        <ul>
+            <li>Creating a copy of the tree</li>
+            <li>Getting prefix expression of an expression tree</li>
+            <li>Tree serialization</li>
+        </ul>
+        
+        <h4>2. INORDER TRAVERSAL (Left → Root → Right)</h4>
+        <div class="algorithm">
+ALGORITHM Inorder(node)
+// Performs inorder traversal of binary tree
+// Input: Root node of binary tree
+// Output: Visits nodes in inorder sequence
+
+if node is not NULL
+    Inorder(node.left)       // Traverse left subtree
+    Visit(node)              // Process current node
+    Inorder(node.right)      // Traverse right subtree
+        </div>
+        
+        <div class="step">
+            <strong>Execution Order:</strong><br>
+            1. Traverse Left Subtree: 4 → 2 → 5<br>
+            2. Visit Root (1)<br>
+            3. Traverse Right Subtree: 6 → 3 → 7<br>
+            <br>
+            <span class="highlight">Inorder Result: 4, 2, 5, 1, 6, 3, 7</span>
+        </div>
+        
+        <p><strong>Applications:</strong></p>
+        <ul>
+            <li>For Binary Search Trees, gives nodes in ascending order</li>
+            <li>Getting infix expression of an expression tree</li>
+        </ul>
+        
+        <h4>3. POSTORDER TRAVERSAL (Left → Right → Root)</h4>
+        <div class="algorithm">
+ALGORITHM Postorder(node)
+// Performs postorder traversal of binary tree
+// Input: Root node of binary tree
+// Output: Visits nodes in postorder sequence
+
+if node is not NULL
+    Postorder(node.left)     // Traverse left subtree
+    Postorder(node.right)    // Traverse right subtree
+    Visit(node)              // Process current node
+        </div>
+        
+        <div class="step">
+            <strong>Execution Order:</strong><br>
+            1. Traverse Left Subtree: 4 → 5 → 2<br>
+            2. Traverse Right Subtree: 6 → 7 → 3<br>
+            3. Visit Root (1)<br>
+            <br>
+            <span class="highlight">Postorder Result: 4, 5, 2, 6, 7, 3, 1</span>
+        </div>
+        
+        <p><strong>Applications:</strong></p>
+        <ul>
+            <li>Deleting the tree (children deleted before parent)</li>
+            <li>Getting postfix expression of an expression tree</li>
+            <li>Computing space used by files in directory tree</li>
+        </ul>
+        
+        <h4>Comparison Table:</h4>
+        <table>
+            <tr>
+                <th>Traversal</th>
+                <th>Order</th>
+                <th>Result (for above tree)</th>
+                <th>Use Case</th>
+            </tr>
+            <tr>
+                <td>Preorder</td>
+                <td>Root → Left → Right</td>
+                <td>1, 2, 4, 5, 3, 6, 7</td>
+                <td>Copy tree, Prefix expression</td>
+            </tr>
+            <tr>
+                <td>Inorder</td>
+                <td>Left → Root → Right</td>
+                <td>4, 2, 5, 1, 6, 3, 7</td>
+                <td>BST sorted order, Infix expression</td>
+            </tr>
+            <tr>
+                <td>Postorder</td>
+                <td>Left → Right → Root</td>
+                <td>4, 5, 2, 6, 7, 3, 1</td>
+                <td>Delete tree, Postfix expression</td>
+            </tr>
+        </table>
+        
+        <div class="complexity">
+            <p><strong>Time Complexity:</strong> O(n) - visits each node once</p>
+            <p><strong>Space Complexity:</strong> O(h) - h is height of tree (recursion stack)</p>
+        </div>
+    </div>
+    
+    <div class="question">Q5. Write the algorithm for Binary Search and discuss its advantages.</div>
+    <div class="answer">
+        <h4>BINARY SEARCH ALGORITHM</h4>
+        
+        <p><strong>Definition:</strong> Binary Search is an efficient algorithm for finding a target value within a sorted array by repeatedly dividing the search interval in half.</p>
+        
+        <h4>Iterative Algorithm:</h4>
+        <div class="algorithm">
+ALGORITHM BinarySearch(A[0..n-1], key)
+// Searches for key in sorted array using binary search
+// Input: Sorted array A[0..n-1] and search key
+// Output: Index of key if found, -1 otherwise
+
+left ← 0
+right ← n - 1
+
+while left ≤ right do
+    mid ← left + ⌊(right - left) / 2⌋
+    
+    if A[mid] = key
+        return mid              // Found
+    else if A[mid] < key
+        left ← mid + 1          // Search right half
+    else
+        right ← mid - 1         // Search left half
+
+return -1                       // Not found
+        </div>
+        
+        <h4>Recursive Algorithm:</h4>
+        <div class="algorithm">
+ALGORITHM BinarySearchRecursive(A, left, right, key)
+// Recursive version of binary search
+// Input: Sorted array A, bounds left and right, search key
+// Output: Index of key if found, -1 otherwise
+
+if left > right
+    return -1                   // Base case: not found
+
+mid ← left + ⌊(right - left) / 2⌋
+
+if A[mid] = key
+    return mid                  // Found
+else if A[mid] < key
+    return BinarySearchRecursive(A, mid+1, right, key)
+else
+    return BinarySearchRecursive(A, left, mid-1, key)
+        </div>
+        
+        <h4>Example Execution:</h4>
+        <p>Search for key = 31 in array: [5, 12, 17, 23, 25, 29, 31, 38, 41, 46]</p>
+        
+        <div class="step">
+            <strong>Iteration 1:</strong><br>
+            left = 0, right = 9, mid = 4<br>
+            A[4] = 25<br>
+            31 > 25 → Search right half<br>
+            New range: [29, 31, 38, 41, 46]
+        </div>
+        
+        <div class="step">
+            <strong>Iteration 2:</strong><br>
+            left = 5, right = 9, mid = 7<br>
+            A[7] = 38<br>
+            31 < 38 → Search left half<br>
+            New range: [29, 31]
+        </div>
+        
+        <div class="step">
+            <strong>Iteration 3:</strong><br>
+            left = 5, right = 6, mid = 5<br>
+            A[5] = 29<br>
+            31 > 29 → Search right half<br>
+            New range: [31]
+        </div>
+        
+        <div class="step">
+            <strong>Iteration 4:</strong><br>
+            left = 6, right = 6, mid = 6<br>
+            A[6] = 31<br>
+            31 = 31 → <span class="highlight">FOUND at index 6!</span>
+        </div>
+        
+        <h4>Complexity Analysis:</h4>
+        <div class="complexity">
+            <p><strong>Time Complexity:</strong></p>
+            <p>Best Case: O(1) - element at middle</p>
+            <p>Average Case: O(log n)</p>
+            <p>Worst Case: O(log n)</p>
+            <p><strong>Space Complexity:</strong></p>
+            <p>Iterative: O(1)</p>
+            <p>Recursive: O(log n) - recursion stack</p>
+        </div>
+        
+        <h4>ADVANTAGES OF BINARY SEARCH:</h4>
+        
+        <ol>
+            <li><strong>Highly Efficient:</strong>
+                <ul>
+                    <li>O(log n) time complexity</li>
+                    <li>Much faster than linear search for large datasets</li>
+                    <li>Example: For 1 million elements, needs only ~20 comparisons</li>
+                </ul>
+            </li>
+            
+            <li><strong>Predictable Performance:</strong>
+                <ul>
+                    <li>Consistent logarithmic time in all cases</li>
+                    <li>No worst-case degradation</li>
+                </ul>
+            </li>
+            
+            <li><strong>Memory Efficient:</strong>
+                <ul>
+                    <li>Iterative version uses O(1) extra space</li>
+                    <li>No need for additional data structures</li>
+                </ul>
+            </li>
+            
+            <li><strong>Simple Implementation:</strong>
+                <ul>
+                    <li>Easy to understand and code</li>
+                    <li>Both iterative and recursive versions available</li>
+                </ul>
+            </li>
+            
+            <li><strong>Versatile Applications:</strong>
+                <ul>
+                    <li>Finding elements in sorted arrays</li>
+                    <li>Finding boundary values (first/last occurrence)</li>
+                    <li>Square root computation</li>
+                    <li>Peak finding</li>
+                </ul>
+            </li>
+            
+            <li><strong>Divide-and-Conquer Paradigm:</strong>
+                <ul>
+                    <li>Demonstrates powerful algorithmic technique</li>
+                    <li>Foundation for many advanced algorithms</li>
+                </ul>
+            </li>
+        </ol>
+        
+        <h4>Prerequisites:</h4>
+        <div class="note">
+            <strong>Important:</strong> Binary Search requires the array to be SORTED. If the array is not sorted, the algorithm will not work correctly.
+        </div>
+        
+        <h4>Comparison with Linear Search:</h4>
+        <table>
+            <tr>
+                <th>Aspect</th>
+                <th>Binary Search</th>
+                <th>Linear Search</th>
+            </tr>
+            <tr>
+                <td>Time Complexity</td>
+                <td>O(log n)</td>
+                <td>O(n)</td>
+            </tr>
+            <tr>
+                <td>Prerequisite</td>
+                <td>Array must be sorted</td>
+                <td>No requirement</td>
+            </tr>
+            <tr>
+                <td>Best For</td>
+                <td>Large sorted datasets</td>
+                <td>Small or unsorted data</td>
+            </tr>
+            <tr>
+                <td>Implementation</td>
+                <td>Moderate complexity</td>
+                <td>Very simple</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="page">
+    <h3>10 MARKS QUESTIONS / PROBLEMS</h3>
+    
+    <div class="question">Q1. Sort the following list using Merge Sort: 70, 15, 35, 25, 5, 45</div>
+    <div class="answer">
+        <h4>MERGE SORT - COMPLETE STEP-BY-STEP SOLUTION</h4>
+        
+        <p><strong>Given Array:</strong> [70, 15, 35, 25, 5, 45]</p>
+        
+        <p><strong>Strategy:</strong> Merge Sort uses divide-and-conquer approach:</p>
+        <ol>
+            <li>Divide array into two halves</li>
+            <li>Recursively sort each half</li>
+            <li>Merge the sorted halves</li>
+        </ol>
+        
+        <h4>DIVIDE PHASE (Top-Down):</h4>
+        
+        <div class="diagram">
+            <p><strong>Level 0 (Original Array):</strong></p>
+            <div style="background: #ffe6e6; padding: 10px; margin: 10px 0; border-radius: 5px;">
+                [70, 15, 35, 25, 5, 45]
+            </div>
+        </div>
+        
+        <div class="diagram">
+            <p><strong>Level 1 (Split into 2):</strong></p>
+            <div style="display: flex; justify-content: space-around;">
+                <div style="background: #fff3cd; padding: 10px; border-radius: 5px;">
+                    [70, 15, 35]
+                </div>
+                <div style="background: #fff3cd; padding: 10px; border-radius: 5px;">
+                    [25, 5, 45]
+                </div>
+            </div>
+        </div>
+        
+        <div class="diagram">
+            <p><strong>Level 2 (Split into 4):</strong></p>
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                <div style="background: #d4edda; padding: 10px; margin: 5px; border-radius: 5px;">
+                    [70, 15]
+                </div>
+                <div style="background: #d4edda; padding: 10px; margin: 5px; border-radius: 5px;">
+                    [35]
+                </div>
+                <div style="background: #d4edda; padding: 10px; margin: 5px; border-radius: 5px;">
+                    [25, 5]
+                </div>
+                <div style="background: #d4edda; padding: 10px; margin: 5px; border-radius: 5px;">
+                    [45]
+                </div>
+            </div>
+        </div>
+        
+        <div class="diagram">
+            <p><strong>Level 3 (Individual Elements):</strong></p>
+            <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                <div class="box" style="background: #cfe2ff;">70</div>
+                <div class="box" style="background: #cfe2ff;">15</div>
+                <div class="box" style="background: #cfe2ff;">35</div>
+                <div class="box" style="background: #cfe2ff;">25</div>
+                <div class="box" style="background: #cfe2ff;">5</div>
+                <div class="box" style="background: #cfe2ff;">45</div>
+            </div>
+            <p style="text-align: center; margin-top: 10px;"><em>Base case reached - single elements are sorted</em></p>
+        </div>
+        
+        <h4>MERGE PHASE (Bottom-Up):</h4>
+        
+        <div class="step">
+            <strong>Merge Step 1: Merge pairs of single elements</strong>
+            
+            <p><strong>Merge [70] and [15]:</strong></p>
+            <ul>
+                <li>Compare: 70 vs 15 → 15 is smaller</li>
+                <li>Compare: 70 vs nothing → 70 goes next</li>
+                <li>Result: <span class="highlight">[15, 70]</span></li>
+            </ul>
+            
+            <p><strong>[35] remains as is:</strong> [35]</p>
+            
+            <p><strong>Merge [25] and [5]:</strong></p>
+            <ul>
+                <li>Compare: 25 vs 5 → 5 is smaller</li>
+                <li>Compare: 25 vs nothing → 25 goes next</li>
+                <li>Result: <span class="highlight">[5, 25]</span></li>
+            </ul>
+            
+            <p><strong>[45] remains as is:</strong> [45]</p>
+            
+            <div class="diagram">
+                <p><strong>After Level 3 Merging:</strong></p>
+                <div style="display: flex; justify-content: space-around; flex-wrap: wrap;">
+                    <div style="background: #d4edda; padding: 10px; margin: 5px; border-radius: 5px;">
+                        [15, 70]
+                    </div>
+                    <div style="background: #d4edda; padding: 10px; margin: 5px; border-radius: 5px;">
+                        [35]
+                    </div>
+                    <div style="background: #d4edda; padding: 10px; margin: 5px; border-radius: 5px;">
+                        [5, 25]
+                    </div>
+                    <div style="background: #d4edda; padding: 10px; margin: 5px; border-radius: 5px;">
+                        [45]
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <strong>Merge Step 2: Merge into larger sorted arrays</strong>
+            
+            <p><strong>Merge [15, 70] and [35]:</strong></p>
+            <table>
+                <tr>
+                    <th>Step</th>
+                    <th>Compare</th>
+                    <th>Action</th>
+                    <th>Result So Far</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>15 vs 35</td>
+                    <td>15 smaller → add 15</td>
+                    <td>[15]</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>70 vs 35</td>
+                    <td>35 smaller → add 35</td>
+                    <td>[15, 35]</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>70 vs nothing</td>
+                    <td>Add remaining 70</td>
+                    <td>[15, 35, 70]</td>
+                </tr>
+            </table>
+            <p>Result: <span class="highlight">[15, 35, 70]</span></p>
+            
+            <p><strong>Merge [5, 25] and [45]:</strong></p>
+            <table>
+                <tr>
+                    <th>Step</th>
+                    <th>Compare</th>
+                    <th>Action</th>
+                    <th>Result So Far</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>5 vs 45</td>
+                    <td>5 smaller → add 5</td>
+                    <td>[5]</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>25 vs 45</td>
+                    <td>25 smaller → add 25</td>
+                    <td>[5, 25]</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>nothing vs 45</td>
+                    <td>Add remaining 45</td>
+                    <td>[5, 25, 45]</td>
+                </tr>
+            </table>
+            <p>Result: <span class="highlight">[5, 25, 45]</span></p>
+            
+            <div class="diagram">
+                <p><strong>After Level 2 Merging:</strong></p>
+                <div style="display: flex; justify-content: space-around;">
+                    <div style="background: #fff3cd; padding: 10px; border-radius: 5px;">
+                        [15, 35, 70]
+                    </div>
+                    <div style="background: #fff3cd; padding: 10px; border-radius: 5px;">
+                        [5, 25, 45]
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="step">
+            <strong>Merge Step 3: Final merge of two sorted halves</strong>
+            
+            <p><strong>Merge [15, 35, 70] and [5, 25, 45]:</strong></p>
+            <table>
+                <tr>
+                    <th>Step</th>
+                    <th>Left Array</th>
+                    <th>Right Array</th>
+                    <th>Compare</th>
+                    <th>Action</th>
+                    <th>Result</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>[<strong>15</strong>, 35, 70]</td>
+                    <td>[<strong>5</strong>, 25, 45]</td>
+                    <td>15 vs 5</td>
+                    <td>Add 5</td>
+                    <td>[5]</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>[<strong>15</strong>, 35, 70]</td>
+                    <td>[<strong>25</strong>, 45]</td>
+                    <td>15 vs 25</td>
+                    <td>Add 15</td>
+                    <td>[5, 15]</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>[<strong>35</strong>, 70]</td>
+                    <td>[<strong>25</strong>, 45]</td>
+                    <td>35 vs 25</td>
+                    <td>Add 25</td>
+                    <td>[5, 15, 25]</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>[<strong>35</strong>, 70]</td>
+                    <td>[<strong>45</strong>]</td>
+                    <td>35 vs 45</td>
+                    <td>Add 35</td>
+                    <td>[5, 15, 25, 35]</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>[<strong>70</strong>]</td>
+                    <td>[<strong>45</strong>]</td>
+                    <td>70 vs 45</td>
+                    <td>Add 45</td>
+                    <td>[5, 15, 25, 35, 45]</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>[<strong>70</strong>]</td>
+                    <td>[]</td>
+                    <td>No compare</td>
+                    <td>Add 70</td>
+                    <td>[5, 15, 25, 35, 45, 70]</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="diagram" style="background: #d4edda; border: 3px solid #28a745;">
+            <h4 style="color: #28a745;">FINAL SORTED ARRAY:</h4>
+            <div style="display: flex; justify-content: center; margin: 20px 0;">
+                <div class="box" style="background: #28a745; color: white;">5</div>
+                <div class="box" style="background: #28a745; color: white;">15</div>
+                <div class="box" style="background: #28a745; color: white;">25</div>
+                <div class="box" style="background: #28a745; color: white;">35</div>
+                <div class="box" style="background: #28a745; color: white;">45</div>
+                <div class="box" style="background: #28a745; color: white;">70</div>
+            </div>
+        </div>
+        
+        <h4>Complete Tree Diagram:</h4>
+        <div class="diagram">
+            <svg width="800" height="500" xmlns="http://www.w3.org/2000/svg">
+                <!-- Level 0 -->
+                <rect x="300" y="20" width="200" height="40" fill="#ffe6e6" stroke="#000" stroke-width="2"/>
+                <text x="400" y="45" text-anchor="middle" font-size="14" font-weight="bold">70,15,35,25,5,45</text>
+                
+                <!-- Level 1 -->
+                <line x1="350" y1="60" x2="200" y2="100" stroke="#000" stroke-width="2"/>
+                <rect x="100" y="100" width="200" height="40" fill="#fff3cd" stroke="#000" stroke-width="2"/>
+                <text x="200" y="125" text-anchor="middle" font-size="14" font-weight="bold">70,15,35</text>
+                
+                <line x1="450" y1="60" x2="600" y2="100" stroke="#000" stroke-width="2"/>
+                <rect x="500" y="100" width="200" height="40" fill="#fff3cd" stroke="#000" stroke-width="2"/>
+                <text x="600" y="125" text-anchor="middle" font-size="14" font-weight="bold">25,5,45</text>
+                
+                <!-- Level 2 Left -->
+                <line x1="150" y1="140" x2="100" y2="180" stroke="#000" stroke-width="2"/>
+                <rect x="20" y="180" width="160" height="40" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="100" y="205" text-anchor="middle" font-size="14" font-weight="bold">70,15</text>
+                
+                <line x1="250" y1="140" x2="280" y2="180" stroke="#000" stroke-width="2"/>
+                <rect x="230" y="180" width="100" height="40" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="280" y="205" text-anchor="middle" font-size="14" font-weight="bold">35</text>
+                
+                <!-- Level 2 Right -->
+                <line x1="550" y1="140" x2="520" y2="180" stroke="#000" stroke-width="2"/>
+                <rect x="450" y="180" width="140" height="40" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="520" y="205" text-anchor="middle" font-size="14" font-weight="bold">25,5</text>
+                
+                <line x1="650" y1="140" x2="680" y2="180" stroke="#000" stroke-width="2"/>
+                <rect x="630" y="180" width="100" height="40" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="680" y="205" text-anchor="middle" font-size="14" font-weight="bold">45</text>
+                
+                <!-- Level 3 Individual -->
+                <line x1="60" y1="220" x2="40" y2="260" stroke="#000" stroke-width="2"/>
+                <circle cx="40" cy="280" r="20" fill="#cfe2ff" stroke="#000" stroke-width="2"/>
+                <text x="40" y="285" text-anchor="middle" font-size="14" font-weight="bold">70</text>
+                
+                <line x1="140" y1="220" x2="120" y2="260" stroke="#000" stroke-width="2"/>
+                <circle cx="120" cy="280" r="20" fill="#cfe2ff" stroke="#000" stroke-width="2"/>
+                <text x="120" y="285" text-anchor="middle" font-size="14" font-weight="bold">15</text>
+                
+                <line x1="280" y1="220" x2="280" y2="260" stroke="#000" stroke-width="2"/>
+                <circle cx="280" cy="280" r="20" fill="#cfe2ff" stroke="#000" stroke-width="2"/>
+                <text x="280" y="285" text-anchor="middle" font-size="14" font-weight="bold">35</text>
+                
+                <line x1="480" y1="220" x2="480" y2="260" stroke="#000" stroke-width="2"/>
+                <circle cx="480" cy="280" r="20" fill="#cfe2ff" stroke="#000" stroke-width="2"/>
+                <text x="480" y="285" text-anchor="middle" font-size="14" font-weight="bold">25</text>
+                
+                <line x1="560" y1="220" x2="560" y2="260" stroke="#000" stroke-width="2"/>
+                <circle cx="560" cy="280" r="20" fill="#cfe2ff" stroke="#000" stroke-width="2"/>
+                <text x="560" y="285" text-anchor="middle" font-size="14" font-weight="bold">5</text>
+                
+                <line x1="680" y1="220" x2="680" y2="260" stroke="#000" stroke-width="2"/>
+                <circle cx="680" cy="280" r="20" fill="#cfe2ff" stroke="#000" stroke-width="2"/>
+                <text x="680" y="285" text-anchor="middle" font-size="14" font-weight="bold">45</text>
+                
+                <!-- Merge arrows (upward) -->
+                <text x="70" y="340" text-anchor="middle" font-size="12" fill="#e74c3c" font-weight="bold">↑ Merge</text>
+                <text x="280" y="340" text-anchor="middle" font-size="12" fill="#e74c3c" font-weight="bold">↑ Merge</text>
+                <text x="520" y="340" text-anchor="middle" font-size="12" fill="#e74c3c" font-weight="bold">↑ Merge</text>
+                <text x="680" y="340" text-anchor="middle" font-size="12" fill="#e74c3c" font-weight="bold">↑ Stays</text>
+                
+                <text x="200" y="370" text-anchor="middle" font-size="14" fill="#28a745" font-weight="bold">[15,70]</text>
+                <text x="280" y="390" text-anchor="middle" font-size="14" fill="#28a745" font-weight="bold">[35]</text>
+                <text x="520" y="370" text-anchor="middle" font-size="14" fill="#28a745" font-weight="bold">[5,25]</text>
+                <text x="680" y="390" text-anchor="middle" font-size="14" fill="#28a745" font-weight="bold">[45]</text>
+                
+                <text x="200" y="420" text-anchor="middle" font-size="12" fill="#e74c3c" font-weight="bold">↑ Merge [15,35,70]</text>
+                <text x="600" y="420" text-anchor="middle" font-size="12" fill="#e74c3c" font-weight="bold">↑ Merge [5,25,45]</text>
+                
+                <text x="400" y="460" text-anchor="middle" font-size="16" fill="#28a745" font-weight="bold">FINAL: [5, 15, 25, 35, 45, 70]</text>
+            </svg>
+        </div>
+        
+        <h4>Complexity Analysis:</h4>
+        <div class="complexity">
+            <p><strong>Number of levels:</strong> log₂(6) ≈ 3 levels</p>
+            <p><strong>Work at each level:</strong> O(n) = O(6) comparisons</p>
+            <p><strong>Total Time Complexity:</strong> O(n log n) = O(6 × 3) = O(18 operations)</p>
+            <p><strong>Space Complexity:</strong> O(n) for temporary arrays during merge</p>
+        </div>
+        
+        <h4>Summary:</h4>
+        <ul>
+            <li><strong>Total Divides:</strong> 10 recursive calls to divide array</li>
+            <li><strong>Total Merges:</strong> 5 merge operations</li>
+            <li><strong>Total Comparisons:</strong> Approximately 11 comparisons</li>
+            <li><strong>Result:</strong> Sorted array [5, 15, 25, 35, 45, 70]</li>
+        </ul>
+    </div>
+    
+    <div class="question">Q2. Explain Quick Sort partitioning technique with an example.</div>
+    <div class="answer">
+        <h4>QUICK SORT PARTITIONING TECHNIQUE</h4>
+        
+        <p><strong>Overview:</strong> Quick Sort is a divide-and-conquer algorithm that uses partitioning to sort an array. It selects a 'pivot' element and partitions the array so that elements smaller than pivot come before it and elements larger come after it.</p>
+        
+        <h4>Partitioning Strategy:</h4>
+        <ol>
+            <li><strong>Choose a pivot:</strong> Typically last element (other strategies: first, middle, random, median-of-three)</li>
+            <li><strong>Partition:</strong> Rearrange array so all smaller elements are on left, larger on right</li>
+            <li><strong>Place pivot:</strong> Put pivot in its correct sorted position</li>
+            <li><strong>Recursively sort:</strong> Apply same process to left and right subarrays</li>
+        </ol>
+        
+        <h4>Partition Algorithm (Lomuto Partition Scheme):</h4>
+        <div class="algorithm">
+ALGORITHM Partition(A[low..high])
+// Partitions subarray around pivot (last element)
+// Input: Subarray A[low..high]
+// Output: Index of pivot in partitioned array
+
+pivot ← A[high]        // Choose last element as pivot
+i ← low - 1            // Index of smaller element
+
+for j ← low to high-1 do
+    if A[j] ≤ pivot
+        i ← i + 1
+        swap A[i] with A[j]
+
+swap A[i+1] with A[high]    // Place pivot in correct position
+return i + 1                 // Return pivot index
+        </div>
+        
+        <h4>QuickSort Algorithm:</h4>
+        <div class="algorithm">
+ALGORITHM QuickSort(A[low..high])
+// Sorts array A[low..high] using quicksort
+// Input: Subarray A[low..high]
+// Output: Sorted array A[low..high]
+
+if low < high
+    pi ← Partition(A[low..high])    // Partition index
+    QuickSort(A[low..pi-1])          // Sort left subarray
+    QuickSort(A[pi+1..high])         // Sort right subarray
+        </div>
+        
+        <h4>DETAILED EXAMPLE: Sort [8, 3, 7, 1, 5, 4, 2]</h4>
+        
+        <div class="diagram">
+            <p><strong>Initial Array:</strong></p>
+            <div style="display: flex; justify-content: center;">
+                <div class="box">8</div>
+                <div class="box">3</div>
+                <div class="box">7</div>
+                <div class="box">1</div>
+                <div class="box">5</div>
+                <div class="box">4</div>
+                <div class="box" style="background: #ffc107;">2</div>
+            </div>
+            <p style="text-align: center;"><em>Pivot = 2 (last element)</em></p>
+        </div>
+        
+        <h4>FIRST PARTITION (Full Array):</h4>
+        
+        <div class="step">
+            <strong>Setup:</strong><br>
+            • Pivot = 2 (A[6])<br>
+            • i = -1 (index of last element smaller than pivot)<br>
+            • j will traverse from 0 to 5
+        </div>
+        
+        <div class="step">
+            <strong>j = 0: A[0] = 8</strong><br>
+            Is 8 ≤ 2? NO → Do nothing<br>
+            Array: [<strong>8</strong>, 3, 7, 1, 5, 4, | <span class="highlight">2</span>]<br>
+            i = -1
+        </div>
+        
+        <div class="step">
+            <strong>j = 1: A[1] = 3</strong><br>
+            Is 3 ≤ 2? NO → Do nothing<br>
+            Array: [8, <strong>3</strong>, 7, 1, 5, 4, | <span class="highlight">2</span>]<br>
+            i = -1
+        </div>
+        
+        <div class="step">
+            <strong>j = 2: A[2] = 7</strong><br>
+            Is 7 ≤ 2? NO → Do nothing<br>
+            Array: [8, 3, <strong>7</strong>, 1, 5, 4, | <span class="highlight">2</span>]<br>
+            i = -1
+        </div>
+        
+        <div class="step">
+            <strong>j = 3: A[3] = 1</strong><br>
+            Is 1 ≤ 2? YES → i++, swap A[i] with A[j]<br>
+            i = 0, swap A[0] (8) with A[3] (1)<br>
+            Array: [<span class="highlight">1</span>, 3, 7, 8, 5, 4, | 2]<br>
+            i = 0
+        </div>
+        
+        <div class="step">
+            <strong>j = 4: A[4] = 5</strong><br>
+            Is 5 ≤ 2? NO → Do nothing<br>
+            Array: [1, 3, 7, 8, <strong>5</strong>, 4, | 2]<br>
+            i = 0
+        </div>
+        
+        <div class="step">
+            <strong>j = 5: A[5] = 4</strong><br>
+            Is 4 ≤ 2? NO → Do nothing<br>
+            Array: [1, 3, 7, 8, 5, <strong>4</strong>, | 2]<br>
+            i = 0
+        </div>
+        
+        <div class="step">
+            <strong>Place Pivot:</strong><br>
+            Swap A[i+1] with A[high]<br>
+            Swap A[1] (3) with A[6] (2)<br>
+            Array: [1, <span class="highlight" style="background: #28a745; color: white; padding: 4px;">2</span>, 7, 8, 5, 4, 3]<br>
+            <br>
+            Pivot 2 is now at index 1 (correct position!)
+        </div>
+        
+        <div class="diagram" style="background: #d1ecf1;">
+            <p><strong>After First Partition:</strong></p>
+            <table style="margin: auto;">
+                <tr>
+                    <td style="background: #d4edda; font-weight: bold;">Elements ≤ 2</td>
+                    <td style="background: #28a745; color: white; font-weight: bold;">PIVOT</td>
+                    <td style="background: #f8d7da; font-weight: bold;">Elements > 2</td>
+                </tr>
+                <tr>
+                    <td>[1]</td>
+                    <td>[2]</td>
+                    <td>[7, 8, 5, 4, 3]</td>
+                </tr>
+            </table>
+        </div>
+        
+        <h4>SECOND PARTITION (Left subarray [1]):</h4>
+        <div class="step">
+            <strong>Left subarray has only 1 element</strong><br>
+            [1] is already sorted → BASE CASE<br>
+            No partitioning needed
+        </div>
+        
+        <h4>THIRD PARTITION (Right subarray [7, 8, 5, 4, 3]):</h4>
+        
+        <div class="step">
+            <strong>Setup:</strong><br>
+            Array: [7, 8, 5, 4, 3]<br>
+            Pivot = 3 (last element)<br>
+            i = -1, j goes from 0 to 3
+        </div>
+        
+        <div class="step">
+            <strong>Partitioning process:</strong><br>
+            • j=0: 7 ≤ 3? NO<br>
+            • j=1: 8 ≤ 3? NO<br>
+            • j=2: 5 ≤ 3? NO<br>
+            • j=3: 4 ≤ 3? NO<br>
+            <br>
+            No swaps! Place pivot:<br>
+            Swap A[0] (7) with A[4] (3)<br>
+            Result: [<span class="highlight" style="background: #28a745; color: white; padding: 4px;">3</span>, 8, 5, 4, 7]
+        </div>
+        
+        <div class="diagram">
+            <p><strong>Array status:</strong></p>
+            <div style="text-align: center; padding: 10px; background: #fff3cd; border-radius: 5px;">
+                [1, 2, | 3, | 8, 5, 4, 7]
+            </div>
+            <p style="text-align: center;"><em>Pivots 1, 2, 3 in correct positions</em></p>
+        </div>
+        
+        <h4>FOURTH PARTITION (Right subarray [8, 5, 4, 7]):</h4>
+        
+        <div class="step">
+            <strong>Setup:</strong><br>
+            Array: [8, 5, 4, 7]<br>
+            Pivot = 7<br>
+            i = -1
+        </div>
+        
+        <div class="step">
+            <strong>Partitioning:</strong><br>
+            • j=0: 8 ≤ 7? NO<br>
+            • j=1: 5 ≤ 7? YES → i=0, swap A[0] (8) with A[1] (5)<br>
+            &nbsp;&nbsp;Array: [5, 8, 4, 7]<br>
+            • j=2: 4 ≤ 7? YES → i=1, swap A[1] (8) with A[2] (4)<br>
+            &nbsp;&nbsp;Array: [5, 4, 8, 7]<br>
+            <br>
+            Place pivot: Swap A[2] (8) with A[3] (7)<br>
+            Result: [5, 4, <span class="highlight" style="background: #28a745; color: white; padding: 4px;">7</span>, 8]
+        </div>
+        
+        <h4>Continue Recursion:</h4>
+        
+        <div class="step">
+            <strong>Partition [5, 4]:</strong><br>
+            Pivot = 4<br>
+            Result: [<span class="highlight" style="background: #28a745; color: white; padding: 4px;">4</span>, 5]
+        </div>
+        
+        <div class="step">
+            <strong>Single element [8]:</strong><br>
+            Already sorted (base case)
+        </div>
+        
+        <div class="diagram" style="background: #d4edda; border: 3px solid #28a745;">
+            <h4 style="color: #28a745;">FINAL SORTED ARRAY:</h4>
+            <div style="display: flex; justify-content: center; margin: 20px 0;">
+                <div class="box" style="background: #28a745; color: white;">1</div>
+                <div class="box" style="background: #28a745; color: white;">2</div>
+                <div class="box" style="background: #28a745; color: white;">3</div>
+                <div class="box" style="background: #28a745; color: white;">4</div>
+                <div class="box" style="background: #28a745; color: white;">5</div>
+                <div class="box" style="background: #28a745; color: white;">7</div>
+                <div class="box" style="background: #28a745; color: white;">8</div>
+            </div>
+        </div>
+        
+        <h4>Recursion Tree:</h4>
+        <div class="diagram">
+            <svg width="700" height="400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Level 0 -->
+                <rect x="250" y="20" width="200" height="40" fill="#ffe6e6" stroke="#000" stroke-width="2"/>
+                <text x="350" y="45" text-anchor="middle" font-size="14" font-weight="bold">[8,3,7,1,5,4,2]</text>
+                <text x="350" y="75" text-anchor="middle" font-size="12" fill="#e74c3c">pivot=2</text>
+                
+                <!-- Level 1 -->
+                <line x1="300" y1="60" x2="150" y2="100" stroke="#000" stroke-width="2"/>
+                <rect x="100" y="100" width="100" height="40" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="150" y="125" text-anchor="middle" font-size="14" font-weight="bold">[1]</text>
+                
+                <circle cx="350" cy="90" r="20" fill="#28a745" stroke="#000" stroke-width="2"/>
+                <text x="350" y="95" text-anchor="middle" fill="white" font-size="14" font-weight="bold">2</text>
+                
+                <line x1="400" y1="60" x2="500" y2="100" stroke="#000" stroke-width="2"/>
+                <rect x="400" y="100" width="200" height="40" fill="#fff3cd" stroke="#000" stroke-width="2"/>
+                <text x="500" y="125" text-anchor="middle" font-size="14" font-weight="bold">[7,8,5,4,3]</text>
+                <text x="500" y="155" text-anchor="middle" font-size="12" fill="#e74c3c">pivot=3</text>
+                
+                <!-- Level 2 -->
+                <circle cx="150" cy="180" r="20" fill="#28a745" stroke="#000" stroke-width="2"/>
+                <text x="150" y="185" text-anchor="middle" fill="white" font-size="14" font-weight="bold">1</text>
+                
+                <line x1="480" y1="140" x2="400" y2="180" stroke="#000" stroke-width="2"/>
+                <circle cx="400" cy="200" r="20" fill="#28a745" stroke="#000" stroke-width="2"/>
+                <text x="400" y="205" text-anchor="middle" fill="white" font-size="14" font-weight="bold">3</text>
+                
+                <line x1="520" y1="140" x2="550" y2="180" stroke="#000" stroke-width="2"/>
+                <rect x="480" y="180" width="140" height="40" fill="#d1ecf1" stroke="#000" stroke-width="2"/>
+                <text x="550" y="205" text-anchor="middle" font-size="14" font-weight="bold">[8,5,4,7]</text>
+                <text x="550" y="235" text-anchor="middle" font-size="12" fill="#e74c3c">pivot=7</text>
+                
+                <!-- Level 3 -->
+                <line x1="530" y1="220" x2="480" y2="260" stroke="#000" stroke-width="2"/>
+                <rect x="430" y="260" width="100" height="40" fill="#cfe2ff" stroke="#000" stroke-width="2"/>
+                <text x="480" y="285" text-anchor="middle" font-size="14" font-weight="bold">[5,4]</text>
+                <text x="480" y="315" text-anchor="middle" font-size="12" fill="#e74c3c">pivot=4</text>
+                
+                <line x1="570" y1="220" x2="600" y2="260" stroke="#000" stroke-width="2"/>
+                <circle cx="600" cy="280" r="20" fill="#28a745" stroke="#000" stroke-width="2"/>
+                <text x="600" y="285" text-anchor="middle" fill="white" font-size="14" font-weight="bold">7</text>
+                
+                <line x1="620" y1="220" x2="650" y2="260" stroke="#000" stroke-width="2"/>
+                <circle cx="650" cy="280" r="20" fill="#28a745" stroke="#000" stroke-width="2"/>
+                <text x="650" y="285" text-anchor="middle" fill="white" font-size="14" font-weight="bold">8</text>
+                
+                <!-- Level 4 -->
+                <line x1="465" y1="300" x2="445" y2="340" stroke="#000" stroke-width="2"/>
+                <circle cx="445" cy="360" r="20" fill="#28a745" stroke="#000" stroke-width="2"/>
+                <text x="445" y="365" text-anchor="middle" fill="white" font-size="14" font-weight="bold">4</text>
+                
+                <line x1="495" y1="300" x2="515" y2="340" stroke="#000" stroke-width="2"/>
+                <circle cx="515" cy="360" r="20" fill="#28a745" stroke="#000" stroke-width="2"/>
+                <text x="515" y="365" text-anchor="middle" fill="white" font-size="14" font-weight="bold">5</text>
+            </svg>
+            <p style="text-align: center; margin-top: 15px;">
+                <span style="background: #28a745; color: white; padding: 5px 10px; border-radius: 5px; margin: 5px;">
+                    ● = Pivot in correct position
+                </span>
+            </p>
+        </div>
+        
+        <h4>Complexity Analysis:</h4>
+        <div class="complexity">
+            <p><strong>Time Complexity:</strong></p>
+            <p>Best Case: O(n log n) - balanced partitions</p>
+            <p>Average Case: O(n log n)</p>
+            <p>Worst Case: O(n²) - already sorted array with poor pivot choice</p>
+            <br>
+            <p><strong>Space Complexity:</strong> O(log n) - recursion stack</p>
+        </div>
+        
+        <h4>Key Points about Partitioning:</h4>
+        <ul>
+            <li><strong>In-place:</strong> Uses O(1) extra space (excluding recursion)</li>
+            <li><strong>Not stable:</strong> Relative order of equal elements may change</li>
+            <li><strong>Pivot selection crucial:</strong> Affects performance significantly</li>
+            <li><strong>Cache-friendly:</strong> Good locality of reference</li>
+            <li><strong>Practical efficiency:</strong> Often faster than Merge Sort in practice</li>
+        </ul>
+        
+        <h4>Pivot Selection Strategies:</h4>
+        <ol>
+            <li><strong>Last element:</strong> Simple but worst case for sorted arrays</li>
+            <li><strong>First element:</strong> Similar to last element</li>
+            <li><strong>Random element:</strong> Good average performance</li>
+            <li><strong>Median-of-three:</strong> Middle, first, last → take median</li>
+            <li><strong>Median-of-medians:</strong> Guarantees O(n log n) but higher constant</li>
+        </ol>
+    </div>
+    
+    <div class="question">Q3. Perform Topological Sorting on the following graph (DAG).</div>
+    <div class="answer">
+        <h4>TOPOLOGICAL SORTING - DETAILED SOLUTION</h4>
+        
+        <p><strong>Definition:</strong> Topological sorting is a linear ordering of vertices in a Directed Acyclic Graph (DAG) such that for every directed edge u → v, vertex u comes before v in the ordering.</p>
+        
+        <h4>Given Directed Acyclic Graph (DAG):</h4>
+        
+        <div class="diagram">
+            <svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Define arrow markers -->
+                <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                        <polygon points="0 0, 10 3.5, 0 7" fill="#2c3e50" />
+                    </marker>
+                </defs>
+                
+                <!-- Vertices -->
+                <circle cx="100" cy="100" r="30" fill="#3498db" stroke="#2c3e50" stroke-width="3"/>
+                <text x="100" y="110" text-anchor="middle" fill="white" font-size="24" font-weight="bold">A</text>
+                
+                <circle cx="300" cy="100" r="30" fill="#3498db" stroke="#2c3e50" stroke-width="3"/>
+                <text x="300" y="110" text-anchor="middle" fill="white" font-size="24" font-weight="bold">B</text>
+                
+                <circle cx="500" cy="100" r="30" fill="#3498db" stroke="#2c3e50" stroke-width="3"/>
+                <text x="500" y="110" text-anchor="middle" fill="white" font-size="24" font-weight="bold">C</text>
+                
+                <circle cx="200" cy="250" r="30" fill="#3498db" stroke="#2c3e50" stroke-width="3"/>
+                <text x="200" y="260" text-anchor="middle" fill="white" font-size="24" font-weight="bold">D</text>
+                
+                <circle cx="400" cy="250" r="30" fill="#3498db" stroke="#2c3e50" stroke-width="3"/>
+                <text x="400" y="260" text-anchor="middle" fill="white" font-size="24" font-weight="bold">E</text>
+                
+                <!-- Edges -->
+                <line x1="130" y1="100" x2="270" y2="100" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrowhead)"/>
+                <line x1="330" y1="100" x2="470" y2="100" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrowhead)"/>
+                <line x1="115" y1="125" x2="185" y2="225" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrowhead)"/>
+                <line x1="315" y1="125" x2="385" y2="225" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrowhead)"/>
+                <line x1="230" y1="250" x2="370" y2="250" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrowhead)"/>
+                <line x1="485" y1="125" x2="415" y2="225" stroke="#2c3e50" stroke-width="3" marker-end="url(#arrowhead)"/>
+            </svg>
+            <p style="text-align: center; margin-top: 15px;">
+                <strong>Edges:</strong> A→B, A→D, B→C, B→E, C→E, D→E
+            </p>
+        </div>
+        
+        <h4>Method: DFS-Based Topological Sort</h4>
+        
+        <div class="algorithm">
+ALGORITHM TopologicalSort(Graph G)
+// Performs topological sorting using DFS
+// Input: Directed Acyclic Graph G
+// Output: Topologically sorted vertex list
+
+Create empty stack S
+Mark all vertices as not visited
+
+for each vertex v in G do
+    if v is not visited
+        DFS-TopSort(v, S)
+
+Pop all vertices from S to get topological order
+
+
+ALGORITHM DFS-TopSort(vertex v, stack S)
+// DFS helper for topological sort
+
+Mark v as visited
+for each adjacent vertex u of v do
+    if u is not visited
+        DFS-TopSort(u, S)
+Push v onto stack S
+        </div>
+        
+        <h4>Step-by-Step Execution:</h4>
+        
+        <div class="step">
+            <strong>Initial Setup:</strong><br>
+            • In-degree calculation:<br>
+            &nbsp;&nbsp;A: 0 (no incoming edges)<br>
+            &nbsp;&nbsp;B: 1 (from A)<br>
+            &nbsp;&nbsp;C: 1 (from B)<br>
+            &nbsp;&nbsp;D: 1 (from A)<br>
+            &nbsp;&nbsp;E: 3 (from B, C, D)
+        </div>
+        
+        <div class="step">
+            <strong>Step 1: Start with vertex A (in-degree = 0)</strong><br>
+            • Visit A<br>
+            • Explore neighbors: B, D<br>
+            • Recursively visit B first<br>
+            <div class="diagram">
+                <p>Stack: []</p>
+                <p>Visited: {}</p>
+                <p style="color: #e74c3c;">Current: A</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <strong>Step 2: Visit B (from A)</strong><br>
+            • Visit B<br>
+            • Explore neighbors: C, E<br>
+            • Recursively visit C first<br>
+            <div class="diagram">
+                <p>Stack: []</p>
+                <p>Visited: {A}</p>
+                <p style="color: #e74c3c;">Current: B</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <strong>Step 3: Visit C (from B)</strong><br>
+            • Visit C<br>
+            • Explore neighbor: E<br>
+            • Recursively visit E<br>
+            <div class="diagram">
+                <p>Stack: []</p>
+                <p>Visited: {A, B}</p>
+                <p style="color: #e74c3c;">Current: C</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <strong>Step 4: Visit E (from C)</strong><br>
+            • Visit E<br>
+            • No unvisited neighbors<br>
+            • <span class="highlight">Push E onto stack</span><br>
+            • Backtrack to C<br>
+            <div class="diagram">
+                <p>Stack: [E]</p>
+                <p>Visited: {A, B, C}</p>
+                <p style="color: #28a745;">E is done</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <strong>Step 5: Back to C</strong><br>
+            • All neighbors of C visited<br>
+            • <span class="highlight">Push C onto stack</span><br>
+            • Backtrack to B<br>
+            <div class="diagram">
+                <p>Stack: [E, C]</p>
+                <p>Visited: {A, B, C, E}</p>
+                <p style="color: #28a745;">C is done</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <strong>Step 6: Back to B</strong><br>
+            • Check neighbor E - already visited<br>
+            • <span class="highlight">Push B onto stack</span><br>
+            • Backtrack to A<br>
+            <div class="diagram">
+                <p>Stack: [E, C, B]</p>
+                <p>Visited: {A, B, C, E}</p>
+                <p style="color: #28a745;">B is done</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <strong>Step 7: Back to A, Visit D</strong><br>
+            • A still has unvisited neighbor: D<br>
+            • Visit D<br>
+            • D's neighbor E already visited<br>
+            • <span class="highlight">Push D onto stack</span><br>
+            <div class="diagram">
+                <p>Stack: [E, C, B, D]</p>
+                <p>Visited: {A, B, C, D, E}</p>
+                <p style="color: #28a745;">D is done</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <strong>Step 8: Finish A</strong><br>
+            • All neighbors of A visited<br>
+            • <span class="highlight">Push A onto stack</span><br>
+            <div class="diagram">
+                <p>Stack: [E, C, B, D, A]</p>
+                <p>Visited: {A, B, C, D, E}</p>
+                <p style="color: #28a745;">A is done</p>
+            </div>
+        </div>
+        
+        <div class="step">
+            <strong>Step 9: Pop stack for topological order</strong><br>
+            • Pop: A<br>
+            • Pop: D<br>
+            • Pop: B<br>
+            • Pop: C<br>
+            • Pop: E<br>
+        </div>
+        
+        <div class="diagram" style="background: #d4edda; border: 3px solid #28a745;">
+            <h4 style="color: #28a745;">TOPOLOGICAL ORDER:</h4>
+            <div style="display: flex; justify-content: center; margin: 20px 0;">
+                <div class="box" style="background: #28a745; color: white;">A</div>
+                <div style="font-size: 30px; margin: 0 10px;">→</div>
+                <div class="box" style="background: #28a745; color: white;">D</div>
+                <div style="font-size: 30px; margin: 0 10px;">→</div>
+                <div class="box" style="background: #28a745; color: white;">B</div>
+                <div style="font-size: 30px; margin: 0 10px;">→</div>
+                <div class="box" style="background: #28a745; color: white;">C</div>
+                <div style="font-size: 30px; margin: 0 10px;">→</div>
+                <div class="box" style="background: #28a745; color: white;">E</div>
+            </div>
+        </div>
+        
+        <h4>Verification:</h4>
+        <table>
+            <tr>
+                <th>Edge</th>
+                <th>Position of Source</th>
+                <th>Position of Destination</th>
+                <th>Valid?</th>
+            </tr>
+            <tr>
+                <td>A → B</td>
+                <td>1</td>
+                <td>3</td>
+                <td>✓ (1 < 3)</td>
+            </tr>
+            <tr>
+                <td>A → D</td>
+                <td>1</td>
+                <td>2</td>
+                <td>✓ (1 < 2)</td>
+            </tr>
+            <tr>
+                <td>B → C</td>
+                <td>3</td>
+                <td>4</td>
+                <td>✓ (3 < 4)</td>
+            </tr>
+            <tr>
+                <td>B → E</td>
+                <td>3</td>
+                <td>5</td>
+                <td>✓ (3 < 5)</td>
+            </tr>
+            <tr>
+                <td>C → E</td>
+                <td>4</td>
+                <td>5</td>
+                <td>✓ (4 < 5)</td>
+            </tr>
+            <tr>
+                <td>D → E</td>
+                <td>2</td>
+                <td>5</td>
+                <td>✓ (2 < 5)</td>
+            </tr>
+        </table>
+        <p style="text-align: center; color: #28a745; font-weight: bold;">All edges satisfy the topological order constraint!</p>
+        
+        <h4>Alternative Method: Kahn's Algorithm (BFS-based)</h4>
+        <div class="algorithm">
+ALGORITHM KahnsTopologicalSort(Graph G)
+// BFS-based topological sorting
+// Input: Directed Acyclic Graph G
+// Output: Topologically sorted list
+
+Calculate in-degree for all vertices
+Create queue Q
+Add all vertices with in-degree 0 to Q
+Create empty result list
+
+while Q is not empty do
+    u ← Q.dequeue()
+    Add u to result
+    for each neighbor v of u do
+        Decrease in-degree of v by 1
+        if in-degree of v = 0
+            Q.enqueue(v)
+
+return result
+        </div>
+        
+        <div class="step">
+            <strong>Using Kahn's Algorithm:</strong><br>
+            <br>
+            <strong>Initial in-degrees:</strong> A=0, B=1, C=1, D=1, E=3<br>
+            <strong>Queue:</strong> [A]<br>
+            <br>
+            <strong>Iteration 1:</strong> Process A, reduce B and D → Queue: [B, D], Result: [A]<br>
+            <strong>Iteration 2:</strong> Process B, reduce C and E → Queue: [D, C], Result: [A, B]<br>
+            <strong>Iteration 3:</strong> Process D, reduce E → Queue: [C], Result: [A, B, D]<br>
+            <strong>Iteration 4:</strong> Process C, reduce E (now 0) → Queue: [E], Result: [A, B, D, C]<br>
+            <strong>Iteration 5:</strong> Process E → Queue: [], Result: [A, B, D, C, E]<br>
+            <br>
+            <span class="highlight">Result: A → B → D → C → E</span> (another valid topological order)
+        </div>
+        
+        <div class="note">
+            <strong>Note:</strong> Multiple valid topological orderings may exist for a DAG. Both A→D→B→C→E and A→B→D→C→E are valid for this graph.
+        </div>
+        
+        <h4>Complexity Analysis:</h4>
+        <div class="complexity">
+            <p><strong>Time Complexity:</strong> O(V + E)</p>
+            <p>Where V = number of vertices, E = number of edges</p>
+            <p><strong>Space Complexity:</strong> O(V) for stack/queue and visited array</p>
+        </div>
+        
+        <h4>Applications of Topological Sorting:</h4>
+        <ul>
+            <li><strong>Task Scheduling:</strong> Jobs with dependencies</li>
+            <li><strong>Build Systems:</strong> Determining compilation order</li>
+            <li><strong>Course Prerequisites:</strong> Planning course schedule</li>
+            <li><strong>Dependency Resolution:</strong> Package managers</li>
+            <li><strong>Spreadsheet Formulas:</strong> Calculating cell values in correct order</li>
+        </ul>
+    </div>
+    
+    <div class="question">Q4. Explain divide-and-conquer approach in detail using Binary Search, Merge Sort, and Quick Sort.</div>
+    <div class="answer">
+        <h4>DIVIDE-AND-CONQUER APPROACH - COMPREHENSIVE ANALYSIS</h4>
+        
+        <p><strong>Definition:</strong> Divide-and-Conquer is an algorithm design paradigm that solves a problem by:</p>
+        <ol>
+            <li><strong>DIVIDE:</strong> Breaking the problem into smaller sub-problems of the same type</li>
+            <li><strong>CONQUER:</strong> Solving the sub-problems recursively (or directly if small enough)</li>
+            <li><strong>COMBINE:</strong> Merging the solutions of sub-problems to get the final solution</li>
+        </ol>
+        
+        <h4>General Recurrence Relation:</h4>
+        <div class="algorithm">
+T(n) = aT(n/b) + f(n)
+
+Where:
+• a = number of sub-problems
+• n/b = size of each sub-problem
+• f(n) = cost of dividing and combining
+        </div>
+        
+        <h3 style="color: #3498db;">1. BINARY SEARCH</h3>
+        
+        <h4>Divide-and-Conquer Analysis:</h4>
+        
+        <div class="step">
+            <strong>Problem:</strong> Find element 'key' in sorted array A[0..n-1]
+        </div>
+        
+        <div class="step">
+            <strong>DIVIDE:</strong><br>
+            • Calculate middle index: mid = (low + high) / 2<br>
+            • Compare A[mid] with key<br>
+            • Decide which half to search<br>
+            • <span class="highlight">Split problem into ONE sub-problem of size n/2</span>
+        </div>
+        
+        <div class="step">
+            <strong>CONQUER:</strong><br>
+            • If A[mid] = key → Found! Return index<br>
+            • If A[mid] > key → Search left half A[low..mid-1]<br>
+            • If A[mid] < key → Search right half A[mid+1..high]<br>
+            • Base case: low > high → Not found
+        </div>
+        
+        <div class="step">
+            <strong>COMBINE:</strong><br>
+            • No combination needed<br>
+            • Result is directly obtained from the sub-problem
+        </div>
+        
+        <div class="algorithm">
+ALGORITHM BinarySearch(A, low, high, key)
+
+if low > high
+    return -1                    // Base case
+    
+mid ← (low + high) / 2
+
+if A[mid] = key
+    return mid                   // Found
+else if A[mid] > key
+    return BinarySearch(A, low, mid-1, key)    // Left half
+else
+    return BinarySearch(A, mid+1, high, key)   // Right half
+        </div>
+        
+        <h4>Recurrence Relation:</h4>
+        <div class="complexity">
+            <p><strong>T(n) = T(n/2) + O(1)</strong></p>
+            <p>• a = 1 (one sub-problem)</p>
+            <p>• b = 2 (problem size halved)</p>
+            <p>• f(n) = O(1) (constant comparison time)</p>
+            <br>
+            <p><strong>Solution by Master Theorem:</strong></p>
+            <p>T(n) = O(log n)</p>
+        </div>
+        
+        <div class="diagram">
+            <p><strong>Binary Search Tree for [5, 12, 17, 23, 25, 29, 31, 38], key=25:</strong></p>
+            <svg width="600" height="300" xmlns="http://www.w3.org/2000/svg">
+                <rect x="200" y="20" width="200" height="40" fill="#3498db" stroke="#000" stroke-width="2"/>
+                <text x="300" y="45" text-anchor="middle" fill="white" font-size="14" font-weight="bold">A[0..7], mid=3, A[3]=23</text>
+                <text x="500" y="45" text-anchor="middle" fill="#e74c3c" font-size="12">25 > 23 →</text>
+                
+                <line x1="300" y1="60" x2="400" y2="100" stroke="#000" stroke-width="2"/>
+                <rect x="300" y="100" width="200" height="40" fill="#3498db" stroke="#000" stroke-width="2"/>
+                <text x="400" y="125" text-anchor="middle" fill="white" font-size="14" font-weight="bold">A[4..7], mid=5, A[5]=29</text>
+                <text x="550" y="125" text-anchor="middle" fill="#e74c3c" font-size="12">25 < 29 →</text>
+                
+                <line x1="380" y1="140" x2="300" y2="180" stroke="#000" stroke-width="2"/>
+                <rect x="200" y="180" width="200" height="40" fill="#3498db" stroke="#000" stroke-width="2"/>
+                <text x="300" y="205" text-anchor="middle" fill="white" font-size="14" font-weight="bold">A[4..4], mid=4, A[4]=25</text>
+                
+                <line x1="300" y1="220" x2="300" y2="250" stroke="#28a745" stroke-width="3"/>
+                <circle cx="300" cy="270" r="20" fill="#28a745" stroke="#000" stroke-width="2"/>
+                <text x="300" y="275" text-anchor="middle" fill="white" font-size="16" font-weight="bold">✓</text>
+            </svg>
+        </div>
+        
+        <h3 style="color: #e74c3c;">2. MERGE SORT</h3>
+        
+        <h4>Divide-and-Conquer Analysis:</h4>
+        
+        <div class="step">
+            <strong>Problem:</strong> Sort array A[0..n-1]
+        </div>
+        
+        <div class="step">
+            <strong>DIVIDE:</strong><br>
+            • Find middle: mid = (low + high) / 2<br>
+            • Split into two halves: A[low..mid] and A[mid+1..high]<br>
+            • <span class="highlight">Split into TWO sub-problems of size n/2 each</span>
+        </div>
+        
+        <div class="step">
+            <strong>CONQUER:</strong><br>
+            • Recursively sort left half: MergeSort(A[low..mid])<br>
+            • Recursively sort right half: MergeSort(A[mid+1..high])<br>
+            • Base case: Single element (or empty) is already sorted
+        </div>
+        
+        <div class="step">
+            <strong>COMBINE:</strong><br>
+            • <span class="highlight">Merge the two sorted halves</span><br>
+            • Compare elements from both halves and place in order<br>
+            • Cost: O(n) to merge n elements
+        </div>
+        
+        <div class="algorithm">
+ALGORITHM MergeSort(A, low, high)
+
+if low < high
+    mid ← (low + high) / 2
+    MergeSort(A, low, mid)          // Sort left half
+    MergeSort(A, mid+1, high)       // Sort right half
+    Merge(A, low, mid, high)        // Combine solutions
+        </div>
+        
+        <h4>Recurrence Relation:</h4>
+        <div class="complexity">
+            <p><strong>T(n) = 2T(n/2) + O(n)</strong></p>
+            <p>• a = 2 (two sub-problems)</p>
+            <p>• b = 2 (problem size halved)</p>
+            <p>• f(n) = O(n) (merging takes linear time)</p>
+            <br>
+            <p><strong>Solution by Master Theorem:</strong></p>
+            <p>T(n) = O(n log n)</p>
+        </div>
+        
+        <div class="diagram">
+            <p><strong>Merge Sort Recursion Tree for [38, 27, 43, 3]:</strong></p>
+            <svg width="600" height="350" xmlns="http://www.w3.org/2000/svg">
+                <!-- Level 0 -->
+                <rect x="200" y="20" width="200" height="35" fill="#ffe6e6" stroke="#000" stroke-width="2"/>
+                <text x="300" y="42" text-anchor="middle" font-size="14" font-weight="bold">[38, 27, 43, 3]</text>
+                <text x="450" y="42" text-anchor="middle" font-size="11" fill="#666">n operations</text>
+                
+                <!-- Level 1 -->
+                <line x1="250" y1="55" x2="150" y2="90" stroke="#000" stroke-width="2"/>
+                <line x1="350" y1="55" x2="450" y2="90" stroke="#000" stroke-width="2"/>
+                
+                <rect x="70" y="90" width="160" height="35" fill="#fff3cd" stroke="#000" stroke-width="2"/>
+                <text x="150" y="112" text-anchor="middle" font-size="14" font-weight="bold">[38, 27]</text>
+                
+                <rect x="370" y="90" width="160" height="35" fill="#fff3cd" stroke="#000" stroke-width="2"/>
+                <text x="450" y="112" text-anchor="middle" font-size="14" font-weight="bold">[43, 3]</text>
+                <text x="550" y="112" text-anchor="middle" font-size="11" fill="#666">n operations</text>
+                
+                <!-- Level 2 -->
+                <line x1="120" y1="125" x2="80" y2="160" stroke="#000" stroke-width="2"/>
+                <line x1="180" y1="125" x2="220" y2="160" stroke="#000" stroke-width="2"/>
+                <line x1="420" y1="125" x2="380" y2="160" stroke="#000" stroke-width="2"/>
+                <line x1="480" y1="125" x2="520" y2="160" stroke="#000" stroke-width="2"/>
+                
+                <rect x="50" y="160" width="60" height="35" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="80" y="182" text-anchor="middle" font-size="14" font-weight="bold">[38]</text>
+                
+                <rect x="190" y="160" width="60" height="35" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="220" y="182" text-anchor="middle" font-size="14" font-weight="bold">[27]</text>
+                
+                <rect x="350" y="160" width="60" height="35" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="380" y="182" text-anchor="middle" font-size="14" font-weight="bold">[43]</text>
+                
+                <rect x="490" y="160" width="60" height="35" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="520" y="182" text-anchor="middle" font-size="14" font-weight="bold">[3]</text>
+                <text x="570" y="182" text-anchor="middle" font-size="11" fill="#666">n operations</text>
+                
+                <!-- Merge back up -->
+                <text x="150" y="220" text-anchor="middle" font-size="13" fill="#e74c3c" font-weight="bold">↑ Merge</text>
+                <rect x="70" y="230" width="160" height="35" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="150" y="252" text-anchor="middle" font-size="14" font-weight="bold">[27, 38]</text>
+                
+                <text x="450" y="220" text-anchor="middle" font-size="13" fill="#e74c3c" font-weight="bold">↑ Merge</text>
+                <rect x="370" y="230" width="160" height="35" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="450" y="252" text-anchor="middle" font-size="14" font-weight="bold">[3, 43]</text>
+                <text x="550" y="252" text-anchor="middle" font-size="11" fill="#666">n operations</text>
+                
+                <text x="300" y="290" text-anchor="middle" font-size="13" fill="#e74c3c" font-weight="bold">↑ Final Merge</text>
+                <rect x="200" y="300" width="200" height="35" fill="#28a745" stroke="#000" stroke-width="2"/>
+                <text x="300" y="322" text-anchor="middle" fill="white" font-size="14" font-weight="bold">[3, 27, 38, 43]</text>
+                <text x="450" y="322" text-anchor="middle" font-size="11" fill="#666">n operations</text>
+            </svg>
+            <p style="text-align: center; margin-top: 10px;">
+                <strong>Total:</strong> log n levels × n operations per level = <span class="highlight">O(n log n)</span>
+            </p>
+        </div>
+        
+        <h3 style="color: #8e44ad;">3. QUICK SORT</h3>
+        
+        <h4>Divide-and-Conquer Analysis:</h4>
+        
+        <div class="step">
+            <strong>Problem:</strong> Sort array A[low..high]
+        </div>
+        
+        <div class="step">
+            <strong>DIVIDE:</strong><br>
+            • Choose pivot element (usually last element)<br>
+            • <span class="highlight">Partition array around pivot</span><br>
+            • Elements < pivot go left, elements > pivot go right<br>
+            • Pivot is in its final sorted position<br>
+            • Cost: O(n) for partitioning
+        </div>
+        
+        <div class="step">
+            <strong>CONQUER:</strong><br>
+            • Recursively sort left sub-array (elements < pivot)<br>
+            • Recursively sort right sub-array (elements > pivot)<br>
+            • Pivot is already in correct position<br>
+            • Base case: Single element (or empty) is sorted
+        </div>
+        
+        <div class="step">
+            <strong>COMBINE:</strong><br>
+            • <span class="highlight">No combination needed!</span><br>
+            • Array is sorted in-place during partitioning<br>
+            • Cost: O(1)
+        </div>
+        
+        <div class="algorithm">
+ALGORITHM QuickSort(A, low, high)
+
+if low < high
+    pi ← Partition(A, low, high)     // Partition and get pivot index
+    QuickSort(A, low, pi-1)           // Sort left of pivot
+    QuickSort(A, pi+1, high)          // Sort right of pivot
+        </div>
+        
+        <h4>Recurrence Relations:</h4>
+        <div class="complexity">
+            <p><strong>Best/Average Case: T(n) = 2T(n/2) + O(n)</strong></p>
+            <p>• Pivot divides array into two equal halves</p>
+            <p>• Solution: T(n) = O(n log n)</p>
+            <br>
+            <p><strong>Worst Case: T(n) = T(n-1) + O(n)</strong></p>
+            <p>• Pivot is smallest/largest element each time</p>
+            <p>• Solution: T(n) = O(n²)</p>
+        </div>
+        
+        <div class="diagram">
+            <p><strong>Quick Sort Best Case (Balanced Partitions):</strong></p>
+            <svg width="600" height="300" xmlns="http://www.w3.org/2000/svg">
+                <rect x="200" y="20" width="200" height="35" fill="#ffe6e6" stroke="#000" stroke-width="2"/>
+                <text x="300" y="42" text-anchor="middle" font-size="13" font-weight="bold">[5,2,9,1,7,6,8,3]</text>
+                <text x="450" y="42" text-anchor="middle" font-size="11" fill="#666">n operations</text>
+                
+                <line x1="250" y1="55" x2="150" y2="90" stroke="#000" stroke-width="2"/>
+                <line x1="350" y1="55" x2="450" y2="90" stroke="#000" stroke-width="2"/>
+                
+                <rect x="70" y="90" width="160" height="35" fill="#fff3cd" stroke="#000" stroke-width="2"/>
+                <text x="150" y="112" text-anchor="middle" font-size="13" font-weight="bold">[2,1] P=5 [9,7,6,8]</text>
+                <text x="550" y="112" text-anchor="middle" font-size="11" fill="#666">n operations</text>
+                
+                <line x1="120" y1="125" x2="80" y2="160" stroke="#000" stroke-width="2"/>
+                <line x1="180" y1="125" x2="150" y2="160" stroke="#000" stroke-width="2"/>
+                <line x1="420" y1="125" x2="380" y2="160" stroke="#000" stroke-width="2"/>
+                <line x1="480" y1="125" x2="450" y2="160" stroke="#000" stroke-width="2"/>
+                
+                <circle cx="80" cy="180" r="18" fill="#28a745" stroke="#000" stroke-width="2"/>
+                <text x="80" y="185" text-anchor="middle" fill="white" font-size="12" font-weight="bold">1</text>
+                
+                <circle cx="150" cy="180" r="18" fill="#28a745" stroke="#000" stroke-width="2"/>
+                <text x="150" y="185" text-anchor="middle" fill="white" font-size="12" font-weight="bold">2</text>
+                
+                <rect x="310" y="165" width="70" height="30" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="345" y="183" text-anchor="middle" font-size="12" font-weight="bold">[6] P=7</text>
+                
+                <rect x="430" y="165" width="70" height="30" fill="#d4edda" stroke="#000" stroke-width="2"/>
+                <text x="465" y="183" text-anchor="middle" font-size="12" font-weight="bold">[8,9]</text>
+                <text x="550" y="183" text-anchor="middle" font-size="11" fill="#666">n operations</text>
+                
+                <text x="300" y="230" text-anchor="middle" font-size="14" fill="#28a745" font-weight="bold">O(log n) levels × O(n) work = O(n log n)</text>
+            </svg>
+        </div>
+        
+        <h4>Comparison Table:</h4>
+        <table>
+            <tr>
+                <th>Aspect</th>
+                <th>Binary Search</th>
+                <th>Merge Sort</th>
+                <th>Quick Sort</th>
+            </tr>
+            <tr>
+                <td><strong>Divide Step</strong></td>
+                <td>O(1) - Find middle</td>
+                <td>O(1) - Find middle</td>
+                <td>O(n) - Partition</td>
+            </tr>
+            <tr>
+                <td><strong>Sub-problems</strong></td>
+                <td>1 sub-problem</td>
+                <td>2 sub-problems</td>
+                <td>2 sub-problems</td>
+            </tr>
+            <tr>
+                <td><strong>Conquer</strong></td>
+                <td>Recursive on n/2</td>
+                <td>Recursive on n/2 each</td>
+                <td>Recursive (size varies)</td>
+            </tr>
+            <tr>
+                <td><strong>Combine</strong></td>
+                <td>O(1) - No combine</td>
+                <td>O(n) - Merge halves</td>
+                <td>O(1) - No combine</td>
+            </tr>
+            <tr>
+                <td><strong>Time (Best)</strong></td>
+                <td>O(1)</td>
+                <td>O(n log n)</td>
+                <td>O(n log n)</td>
+            </tr>
+            <tr>
+                <td><strong>Time (Avg)</strong></td>
+                <td>O(log n)</td>
+                <td>O(n log n)</td>
+                <td>O(n log n)</td>
+            </tr>
+            <tr>
+                <td><strong>Time (Worst)</strong></td>
+                <td>O(log n)</td>
+                <td>O(n log n)</td>
+                <td>O(n²)</td>
+            </tr>
+            <tr>
+                <td><strong>Space</strong></td>
+                <td>O(1) / O(log n)</td>
+                <td>O(n)</td>
+                <td>O(log n)</td>
+            </tr>
+            <tr>
+                <td><strong>In-place?</strong></td>
+                <td>Yes</td>
+                <td>No</td>
+                <td>Yes</td>
+            </tr>
+            <tr>
+                <td><strong>Stable?</strong></td>
+                <td>N/A</td>
+                <td>Yes</td>
+                <td>No</td>
+            </tr>
+        </table>
+        
+        <h4>Key Insights:</h4>
+        <ul>
+            <li><strong>Binary Search:</strong> Most efficient - single sub-problem, no combine</li>
+            <li><strong>Merge Sort:</strong> Expensive combine step, but guaranteed O(n log n)</li>
+            <li><strong>Quick Sort:</strong> Expensive divide (partition), but in-place and cache-friendly</li>
+            <li><strong>Master Theorem:</strong> Helps analyze divide-and-conquer recurrences</li>
+            <li><strong>Trade-offs:</strong> Time vs. Space, Worst-case vs. Average-case</li>
+        </ul>
+        
+        <h4>When to Use Each:</h4>
+        <div class="note">
+            <strong>Binary Search:</strong> Searching in sorted data - fastest search possible<br>
+            <strong>Merge Sort:</strong> When stability needed, guaranteed performance, or sorting linked lists<br>
+            <strong>Quick Sort:</strong> General-purpose sorting - usually fastest in practice for arrays
+        </div>
+    </div>
+    
+    <div class="question">Q5. Traverse the following binary tree using Preorder, Inorder, and Postorder.</div>
+    <div class="answer">
+        <h4>BINARY TREE TRAVERSALS - DETAILED SOLUTION</h4>
+        
+        <h4>Given Binary Tree:</h4>
+        <div class="diagram">
+            <svg width="500" height="350" xmlns="http://www.w3.org/2000/svg">
+                <!-- Root -->
+                <circle cx="250" cy="50" r="28" fill="#e74c3c" stroke="#2c3e50" stroke-width="3"/>
+                <text x="250" y="58" text-anchor="middle" fill="white" font-size="22" font-weight="bold">50</text>
+                
+                <!-- Level 2 -->
+                <line x1="250" y1="78" x2="150" y2="120" stroke="#2c3e50" stroke-width="3"/>
+                <circle cx="150" cy="120" r="28" fill="#3498db" stroke="#2c3e50" stroke-width="3"/>
+                <text x="150" y="128" text-anchor="middle" fill="white" font-size="22" font-weight="bold">30</text>
+                
+                <line x1="250" y1="78" x2="350" y2="120" stroke="#2c3e50" stroke-width="3"/>
+                <circle cx="350" cy="120" r="28" fill="#3498db" stroke="#2c3e50" stroke-width="3"/>
+                <text x="350" y="128" text-anchor="middle" fill="white" font-size="22" font-weight="bold">70</text>
+                
+                <!-- Level 3 Left subtree -->
+                <line x1="150" y1="148" x2="100" y2="190" stroke="#2c3e50" stroke-width="3"/>
+                <circle cx="100" cy="190" r="28" fill="#2ecc71" stroke="#2c3e50" stroke-width="3"/>
+                <text x="100" y="198" text-anchor="middle" fill="white" font-size="22" font-weight="bold">20</text>
+                
+                <line x1="150" y1="148" x2="200" y2="190" stroke="#2c3e50" stroke-width="3"/>
+                <circle cx="200" cy="190" r="28" fill="#2ecc71" stroke="#2c3e50" stroke-width="3"/>
+                <text x="200" y="198" text-anchor="middle" fill="white" font-size="22" font-weight="bold">40</text>
+                
+                <!-- Level 3 Right subtree -->
+                <line x1="350" y1="148" x2="300" y2="190" stroke="#2c3e50" stroke-width="3"/>
+                <circle cx="300" cy="190" r="28" fill="#2ecc71" stroke="#2c3e50" stroke-width="3"/>
+                <text x="300" y="198" text-anchor="middle" fill="white" font-size="22" font-weight="bold">60</text>
+                
+                <line x1="350" y1="148" x2="400" y2="190" stroke="#2c3e50" stroke-width="3"/>
+                <circle cx="400" cy="190" r="28" fill="#2ecc71" stroke="#2c3e50" stroke-width="3"/>
+                <text x="400" y="198" text-anchor="middle" fill="white" font-size="22" font-weight="bold">80</text>
+                
+                <!-- Level 4 -->
+                <line x1="100" y1="218" x2="70" y2="260" stroke="#2c3e50" stroke-width="3"/>
+                <circle cx="70" cy="260" r="28" fill="#f39c12" stroke="#2c3e50" stroke-width="3"/>
+                <text x="70" y="268" text-anchor="middle" fill="white" font-size="22" font-weight="bold">10</text>
+                
+                <line x1="200" y1="218" x2="230" y2="260" stroke="#2c3e50" stroke-width="3"/>
+                <circle cx="230" cy="260" r="28" fill="#f39c12" stroke="#2c3e50" stroke-width="3"/>
+                <text x="230" y="268" text-anchor="middle" fill="white" font-size="22" font-weight="bold">45</text>
+                
+                <line x1="400" y1="218" x2="430" y2="260" stroke="#2c3e50" stroke-width="3"/>
+                <circle cx="430" cy="260" r="28" fill="#f39c12" stroke="#2c3e50" stroke-width="3"/>
+                <text x="430" y="268" text-anchor="middle" fill="white" font-size="22" font-weight="bold">90</text>
+            </svg>
+            <p style="text-align: center; margin-top: 15px;">
+                <span style="background: #e74c3c; color: white; padding: 5px 10px; border-radius: 5px; margin: 5px;">Root</span>
+                <span style="background: #3498db; color: white; padding: 5px 10px; border-radius: 5px; margin: 5px;">Level 2</span>
+                <span style="background: #2ecc71; color: white; padding: 5px 10px; border-radius: 5px; margin: 5px;">Level 3</span>
+                <span style="background: #f39c12; color: white; padding: 5px 10px; border-radius: 5px; margin: 5px;">Level 4</span>
+            </p>
+        </div>
+        
+        <h3 style="color: #e74c3c;">1. PREORDER TRAVERSAL (Root → Left → Right)</h3>
+        
+        <div class="step">
+            <strong>Step 1: Visit Root (50)</strong><br>
+            Result: [50]<br>
+            Move to left subtree
+        </div>
+        
+        <div class="step">
+            <strong>Step 2: Visit 30 (root of left subtree)</strong><br>
+            Result: [50, 30]<br>
+            Move to left child of 30
+        </div>
+        
+        <div class="step">
+            <strong>Step 3: Visit 20</strong><br>
+            Result: [50, 30, 20]<br>
+            Move to left child of 20
+        </div>
+        
+        <div class="step">
+            <strong>Step 4: Visit 10</strong><br>
+            Result: [50, 30, 20, 10]<br>
+            No children, backtrack to 20<br>
+            No right child of 20, backtrack to 30
+        </div>
+        
+        <div class="step">
+            <strong>Step 5: Visit 40 (right child of 30)</strong><br>
+            Result: [50, 30, 20, 10, 40]<br>
+            Move to right child of 40
+        </div>
+        
+        <div class="step">
+            <strong>Step 6: Visit 45</strong><br>
+            Result: [50, 30, 20, 10, 40, 45]<br>
+            No children, backtrack to root (50)
+        </div>
+        
+        <div class="step">
+            <strong>Step 7: Visit 70 (right subtree root)</strong><br>
+            Result: [50, 30, 20, 10, 40, 45, 70]<br>
+            Move to left child of 70
+        </div>
+        
+        <div class="step">
+            <strong>Step 8: Visit 60</strong><br>
+            Result: [50, 30, 20, 10, 40, 45, 70, 60]<br>
+            No children, move to right sibling
+        </div>
+        
+        <div class="step">
+            <strong>Step 9: Visit 80</strong><br>
+            Result: [50, 30, 20, 10, 40, 45, 70, 60, 80]<br>
+            Move to right child of 80
+        </div>
+        
+        <div class="step">
+            <strong>Step 10: Visit 90</strong><br>
+            Result: [50, 30, 20, 10, 40, 45, 70, 60, 80, 90]<br>
+            Done!
+        </div>
+        
+        <div class="diagram" style="background: #ffe6e6; border: 3px solid #e74c3c;">
+            <h4 style="color: #e74c3c;">PREORDER RESULT:</h4>
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; margin: 20px 0;">
+                <div class="box" style="background: #e74c3c; color: white;">50</div>
+                <div class="box" style="background: #e74c3c; color: white;">30</div>
+                <div class="box" style="background: #e74c3c; color: white;">20</div>
+                <div class="box" style="background: #e74c3c; color: white;">10</div>
+                <div class="box" style="background: #e74c3c; color: white;">40</div>
+                <div class="box" style="background: #e74c3c; color: white;">45</div>
+                <div class="box" style="background: #e74c3c; color: white;">70</div>
+                <div class="box" style="background: #e74c3c; color: white;">60</div>
+                <div class="box" style="background: #e74c3c; color: white;">80</div>
+                <div class="box" style="background: #e74c3c; color: white;">90</div>
+            </div>
+            <p style="text-align: center;"><strong>Order:</strong> Root first, then left subtree, then right subtree</p>
+        </div>
+        
+        <h3 style="color: #3498db;">2. INORDER TRAVERSAL (Left → Root → Right)</h3>
+        
+        <div class="step">
+            <strong>Step 1: Traverse left most path</strong><br>
+            Start at 50 → 30 → 20 → 10<br>
+            10 is leftmost node
+        </div>
+        
+        <div class="step">
+            <strong>Step 2: Visit 10</strong><br>
+            Result: [10]<br>
+            No right child, backtrack to 20
+        </div>
+        
+        <div class="step">
+            <strong>Step 3: Visit 20</strong><br>
+            Result: [10, 20]<br>
+            No right child, backtrack to 30
+        </div>
+        
+        <div class="step">
+            <strong>Step 4: Visit 30</strong><br>
+            Result: [10, 20, 30]<br>
+            Move to right subtree of 30
+        </div>
+        
+        <div class="step">
+            <strong>Step 5: Visit 40</strong><br>
+            Result: [10, 20, 30, 40]<br>
+            Move to right child of 40
+        </div>
+        
+        <div class="step">
+            <strong>Step 6: Visit 45</strong><br>
+            Result: [10, 20, 30, 40, 45]<br>
+            Backtrack to root
+        </div>
+        
+        <div class="step">
+            <strong>Step 7: Visit 50 (Root)</strong><br>
+            Result: [10, 20, 30, 40, 45, 50]<br>
+            Move to right subtree
+        </div>
+        
+        <div class="step">
+            <strong>Step 8: Visit 60 (leftmost in right subtree)</strong><br>
+            Result: [10, 20, 30, 40, 45, 50, 60]<br>
+            Backtrack to 70
+        </div>
+        
+        <div class="step">
+            <strong>Step 9: Visit 70</strong><br>
+            Result: [10, 20, 30, 40, 45, 50, 60, 70]<br>
+            Move to right subtree of 70
+        </div>
+        
+        <div class="step">
+            <strong>Step 10: Visit 80</strong><br>
+            Result: [10, 20, 30, 40, 45, 50, 60, 70, 80]<br>
+            Move to right child
+        </div>
+        
+        <div class="step">
+            <strong>Step 11: Visit 90</strong><br>
+            Result: [10, 20, 30, 40, 45, 50, 60, 70, 80, 90]<br>
+            Done!
+        </div>
+        
+        <div class="diagram" style="background: #d1ecf1; border: 3px solid #3498db;">
+            <h4 style="color: #3498db;">INORDER RESULT:</h4>
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; margin: 20px 0;">
+                <div class="box" style="background: #3498db; color: white;">10</div>
+                <div class="box" style="background: #3498db; color: white;">20</div>
+                <div class="box" style="background: #3498db; color: white;">30</div>
+                <div class="box" style="background: #3498db; color: white;">40</div>
+                <div class="box" style="background: #3498db; color: white;">45</div>
+                <div class="box" style="background: #3498db; color: white;">50</div>
+                <div class="box" style="background: #3498db; color: white;">60</div>
+                <div class="box" style="background: #3498db; color: white;">70</div>
+                <div class="box" style="background: #3498db; color: white;">80</div>
+                <div class="box" style="background: #3498db; color: white;">90</div>
+            </div>
+            <p style="text-align: center;"><strong>Order:</strong> Left subtree first, then root, then right subtree</p>
+            <p style="text-align: center; color: #28a745; font-weight: bold;">Notice: This is in ascending order (BST property!)</p>
+        </div>
+        
+        <h3 style="color: #8e44ad;">3. POSTORDER TRAVERSAL (Left → Right → Root)</h3>
+        
+        <div class="step">
+            <strong>Step 1: Visit leftmost leaf (10)</strong><br>
+            Result: [10]<br>
+            Backtrack to 20
+        </div>
+        
+        <div class="step">
+            <strong>Step 2: Visit 20 (after its subtrees)</strong><br>
+            Result: [10, 20]<br>
+            Backtrack to 30, move to right child
+        </div>
+        
+        <div class="step">
+            <strong>Step 3: Visit 45 (leaf)</strong><br>
+            Result: [10, 20, 45]<br>
+            Backtrack to 40
+        </div>
+        
+        <div class="step">
+            <strong>Step 4: Visit 40 (after its subtrees)</strong><br>
+            Result: [10, 20, 45, 40]<br>
+            Backtrack to 30
+        </div>
+        
+        <div class="step">
+            <strong>Step 5: Visit 30 (after both subtrees)</strong><br>
+            Result: [10, 20, 45, 40, 30]<br>
+            Backtrack to 50, move to right subtree
+        </div>
+        
+        <div class="step">
+            <strong>Step 6: Visit 60 (leftmost in right subtree)</strong><br>
+            Result: [10, 20, 45, 40, 30, 60]<br>
+            Move to sibling 80
+        </div>
+        
+        <div class="step">
+            <strong>Step 7: Visit 90 (leaf)</strong><br>
+            Result: [10, 20, 45, 40, 30, 60, 90]<br>
+            Backtrack to 80
+        </div>
+        
+        <div class="step">
+            <strong>Step 8: Visit 80 (after its subtrees)</strong><br>
+            Result: [10, 20, 45, 40, 30, 60, 90, 80]<br>
+            Backtrack to 70
+        </div>
+        
+        <div class="step">
+            <strong>Step 9: Visit 70 (after both subtrees)</strong><br>
+            Result: [10, 20, 45, 40, 30, 60, 90, 80, 70]<br>
+            Backtrack to 50
+        </div>
+        
+        <div class="step">
+            <strong>Step 10: Visit 50 (Root - visited last!)</strong><br>
+            Result: [10, 20, 45, 40, 30, 60, 90, 80, 70, 50]<br>
+            Done!
+        </div>
+        
+        <div class="diagram" style="background: #f4e3ff; border: 3px solid #8e44ad;">
+            <h4 style="color: #8e44ad;">POSTORDER RESULT:</h4>
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; margin: 20px 0;">
+                <div class="box" style="background: #8e44ad; color: white;">10</div>
+                <div class="box" style="background: #8e44ad; color: white;">20</div>
+                <div class="box" style="background: #8e44ad; color: white;">45</div>
+                <div class="box" style="background: #8e44ad; color: white;">40</div>
+                <div class="box" style="background: #8e44ad; color: white;">30</div>
+                <div class="box" style="background: #8e44ad; color: white;">60</div>
+                <div class="box" style="background: #8e44ad; color: white;">90</div>
+                <div class="box" style="background: #8e44ad; color: white;">80</div>
+                <div class="box" style="background: #8e44ad; color: white;">70</div>
+                <div class="box" style="background: #8e44ad; color: white;">50</div>
+            </div>
+            <p style="text-align: center;"><strong>Order:</strong> Left subtree, then right subtree, then root (visited last!)</p>
+        </div>
+        
+        <h4>Summary Table:</h4>
+        <table>
+            <tr>
+                <th>Traversal Type</th>
+                <th>Order</th>
+                <th>Result for Given Tree</th>
+            </tr>
+            <tr>
+                <td><strong>Preorder</strong></td>
+                <td>Root → Left → Right</td>
+                <td>50, 30, 20, 10, 40, 45, 70, 60, 80, 90</td>
+            </tr>
+            <tr>
+                <td><strong>Inorder</strong></td>
+                <td>Left → Root → Right</td>
+                <td>10, 20, 30, 40, 45, 50, 60, 70, 80, 90</td>
+            </tr>
+            <tr>
+                <td><strong>Postorder</strong></td>
+                <td>Left → Right → Root</td>
+                <td>10, 20, 45, 40, 30, 60, 90, 80, 70, 50</td>
+            </tr>
+        </table>
+        
+        <h4>Observations:</h4>
+        <ul>
+            <li><strong>Preorder:</strong> Root (50) appears first</li>
+            <li><strong>Inorder:</strong> Elements in sorted order (it's a BST!)</li>
+            <li><strong>Postorder:</strong> Root (50) appears last</li>
+            <li><strong>All three:</strong> Left subtree elements always before right subtree elements</li>
+        </ul>
+        
+        <div class="note">
+            <strong>Important:</strong> For Binary Search Trees (BST), inorder traversal always gives elements in sorted (ascending) order!
+        </div>
+    </div>
+</div>
+
+<!-- UNIT 5 STARTS -->
+<div class="page">
+    <h2>UNIT 5: Greedy Technique & Computational Problems</h2>
+    
+    <h3>2 MARKS QUESTIONS</h3>
+    
+    <div class="question">Q1. What is a greedy algorithm?</div>
+    <div class="answer">
+        <p><strong>Answer:</strong> A greedy algorithm is an algorithmic paradigm that builds a solution piece by piece, always choosing the next piece that offers the most immediate benefit or appears to be the best option at that moment.</p>
+        <p><strong>Key Characteristics:</strong></p>
+        <ul>
+            <li><strong>Makes locally optimal choice</strong> at each step</li>
+            <li><strong>Never reconsiders</strong> its choices (no backtracking)</li>
+            <li><strong>Hopes</strong> local optimum leads to global optimum</li>
+            <li><strong>Fast and simple</strong> - usually O(n log n) or better</li>
+        </ul>
+        <p><strong>Examples:</strong> Dijkstra's Algorithm, Prim's Algorithm, Kruskal's Algorithm, Huffman Coding, Activity Selection</p>
+    </div>
+    
+    <div class="question">Q2. Define Minimum Spanning Tree.</div>
+    <div class="answer">
+        <p><strong>Answer:</strong> A Minimum Spanning Tree (MST) of a weighted, connected, undirected graph is a spanning tree with the minimum possible total edge weight.</p>
+        <p><strong>Properties:</strong></p>
+        <ul>
+            <li><strong>Spanning Tree:</strong> Connects all vertices with no cycles</li>
+            <li><strong>Minimum:</strong> Has the smallest sum of edge weights</li>
+            <li><strong>For n vertices:</strong> MST has exactly (n-1) edges</li>
+            <li><strong>May not be unique:</strong> Multiple MSTs possible with same weight</li>
+        </ul>
+        <p><strong>Algorithms:</strong> Prim's Algorithm, Kruskal's Algorithm</p>
+    </div>
+    
+    <div class="question">Q3. What is Dijkstra's Algorithm?</div>
+    <div class="answer">
+        <p><strong>Answer:</strong> Dijkstra's Algorithm is a greedy algorithm that finds the shortest path from a source vertex to all other vertices in a weighted graph with non-negative edge weights.</p>
+        <p><strong>Working Principle:</strong></p>
+        <ul>
+            <li>Maintains a set of vertices with known shortest distances</li>
+            <li>Repeatedly selects the vertex with minimum distance</li>
+            <li>Updates distances of its neighbors</li>
+            <li>Continues until all vertices are processed</li>
+        </ul>
+        <p><strong>Time Complexity:</strong> O(V²) with array, O((V+E) log V) with min-heap</p>
+        <p><strong>Limitation:</strong> Does not work with negative edge weights</p>
+    </div>
+    
+    <div class="question">Q4. Define P problems.</div>
+    <div class="answer">
+        <p><strong>Answer:</strong> P (Polynomial time) problems are decision problems that can be solved by a deterministic Turing machine in polynomial time.</p>
+        <p><strong>Characteristics:</strong></p>
+        <ul>
+            <li><strong>Efficiently solvable:</strong> Solution can be found in polynomial time: O(n^k) for some constant k</li>
+            <li><strong>Examples:</strong> Sorting, Searching, MST, Shortest Path</li>
+            <li><strong>Tractable:</strong> Considered practically solvable</li>
+        </ul>
+        <p><strong>Formal Definition:</strong> P = {L | L is decidable in polynomial time}</p>
+    </div>
+    
+    <div class="question">Q5. What is NP-complete?</div>
+    <div class="answer">
+        <p><strong>Answer:</strong> NP-Complete problems are the hardest problems in NP (Nondeterministic Polynomial time) class. A problem is NP-Complete if:</p>
+        <ol>
+            <li>It is in NP (solution can be verified in polynomial time)</li>
+            <li>It is NP-Hard (every problem in NP can be reduced to it in polynomial time)</li>
+        </ol>
+        <p><strong>Significance:</strong></p>
+        <ul>
+            <li>If any NP-Complete problem has a polynomial-time solution, then P = NP</li>
+            <li>No polynomial-time algorithm known for any NP-Complete problem</li>
+        </ul>
+        <p><strong>Examples:</strong> Traveling Salesman Problem, Graph Coloring, SAT, Knapsack Problem</p>
+    </div>
+</div>
+
+<div class="page">
+    <h3>5 MARKS QUESTIONS</h3>
+    
+    <div class="question">Q1. Explain Prim's Algorithm.</div>
+    <div class="answer">
+        <h4>PRIM'S ALGORITHM - DETAILED EXPLANATION</h4>
+        
+        <p><strong>Purpose:</strong> Prim's Algorithm finds a Minimum Spanning Tree (MST) for a weighted, connected, undirected graph.</p>
+        
+        <p><strong>Approach:</strong> Greedy algorithm that grows the MST one edge at a time by always adding the minimum weight edge that connects a vertex in the tree to a vertex outside the tree.</p>
+        
+        <h4>Algorithm:</h4>
+        <div class="algorithm">
+ALGORITHM Prim(G, w)
+// Constructs MST using Prim's algorithm
+// Input: Weighted connected graph G, weight function w
+// Output: Minimum Spanning Tree T
+
+Initialize:
+    Select arbitrary starting vertex s
+    Add s to MST set
+    For all vertices v, set key[v] = ∞ except key[s] = 0
+    Set parent[v] = NULL for all v
+    
+While MST doesn't include all vertices:
+    Select vertex u not in MST with minimum key value
+    Add u to MST
+    For each adjacent vertex v of u not in MST:
+        if weight(u, v) < key[v]
+            key[v] = weight(u, v)
+            parent[v] = u
+            
+Return MST edges using parent array
+        </div>
+        
+        <h4>Working Principle:</h4>
+        <ol>
+            <li><strong>Start:</strong> Choose any vertex as starting point</li>
+            <li><strong>Grow Tree:</strong> Add the minimum weight edge connecting tree to non-tree vertex</li>
+            <li><strong>Repeat:</strong> Continue until all vertices are included</li>
+            <li><strong>Result:</strong> Set of edges forms MST</li>
+        </ol>
+        
+        <h4>Example:</h4>
+        <p>Find MST for the following graph starting from vertex A:</p>
+        
+        <div class="diagram">
+            <svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="80" r="25" fill="#3498db" stroke="#000" stroke-width="2"/>
+                <text x="100" y="88" text-anchor="middle" fill="white" font-size="20" font-weight="bold">A</text>
+                
+                <circle cx="300" cy="80" r="25" fill="#3498db" stroke="#000" stroke-width="2"/>
+                <text x="300" y="88" text-anchor="middle" fill="white" font-size="20" font-weight="bold">B</text>
+                
+                <circle cx="100" cy="220" r="25" fill="#3498db" stroke="#000" stroke-width="2"/>
+                <text x="100" y="228" text-anchor="middle" fill="white" font-size="20" font-weight="bold">C</text>
+                
+                <circle cx="300" cy="220" r="25" fill="#3498db" stroke="#000" stroke-width="2"/>
+                <text x="300" y="228" text-anchor="middle" fill="white" font-size="20" font-weight="bold">D</text>
+                
+                <!-- Edges with weights -->
+                <line x1="125" y1="80" x2="275" y2="80" stroke="#000" stroke-width="2"/>
+                <text x="200" y="70" text-anchor="middle" fill="#e74c3c" font-size="16" font-weight="bold">2</text>
+                
+                <line x1="100" y1="105" x2="100" y2="195" stroke="#000" stroke-width="2"/>
+                <text x="85" y="155" text-anchor="middle" fill="#e74c3c" font-size="16" font-weight="bold">3</text>
+                
+                <line x1="300" y1="105" x2="300" y2="195" stroke="#000" stroke-width="2"/>
+                <text x="315" y="155" text-anchor="middle" fill="#e74c3c" font-size="16" font-weight="bold">1</text>
+                
+                <line x1="125" y1="220" x2="275" y2="220" stroke="#000" stroke-width="2"/>
+                <text x="200" y="240" text-anchor="middle" fill="#e74c3c" font-size="16" font-weight="bold">4</text>
+                
+                <line x1="120" y1="95" x2="280" y2="205" stroke="#000" stroke-width="2"/>
+                <text x="220" y="140" text-anchor="middle" fill="#e74c3c" font-size="16" font-weight="bold">5</text>
+            </svg>
+        </div>
+        
+        <div class="step">
+            <strong>Step 1: Start with vertex A</strong><br>
+            • Add A to MST<br>
+            • Update keys: B=2, C=3<br>
+            • MST vertices: {A}<br>
+            • MST edges: {}
+        </div>
+        
+        <div class="step">
+            <strong>Step 2: Choose minimum edge from A</strong><br>
+            • Minimum edge: A-B (weight=2)<br>
+            • Add B to MST<br>
+            • Update keys: D=1 (from B)<br>
+            • MST vertices: {A, B}<br>
+            • MST edges: {A-B}
+        </div>
+        
+        <div class="step">
+            <strong>Step 3: Choose minimum edge</strong><br>
+            • Minimum edge: B-D (weight=1)<br>
+            • Add D to MST<br>
+            • MST vertices: {A, B, D}<br>
+            • MST edges: {A-B, B-D}
+        </div>
+        
+        <div class="step">
+            <strong>Step 4: Choose minimum edge</strong><br>
+            • Minimum edge: A-C (weight=3)<br>
+            • Add C to MST<br>
+            • MST vertices: {A, B, C, D}<br>
+            • MST edges: {A-B, B-D, A-C}<br>
+            • All vertices included - DONE!
+        </div>
+        
+        <div class="diagram" style="background: #d4edda; border: 3px solid #28a745;">
+            <h4 style="color: #28a745;">MST Result:</h4>
+            <p><strong>Edges:</strong> A-B (2), B-D (1), A-C (3)</p>
+            <p><strong>Total Weight:</strong> 2 + 1 + 3 = 6</p>
+        </div>
+        
+        <h4>Complexity Analysis:</h4>
+        <div class="complexity">
+            <p><strong>Time Complexity:</strong></p>
+            <p>• With adjacency matrix: O(V²)</p>
+            <p>• With binary heap: O((V + E) log V)</p>
+            <p>• With Fibonacci heap: O(E + V log V)</p>
+            <p><strong>Space Complexity:</strong> O(V)</p>
+        </div>
+        
+        <h4>Advantages:</h4>
+        <ul>
+            <li>Simple to implement</li>
+            <li>Works well for dense graphs</li>
+            <li>Better than Kruskal's for dense graphs</li>
+            <li>Can find MST for specific starting vertex</li>
+        </ul>
+        
+        <h4>Disadvantages:</h4>
+        <ul>
+            <li>Requires connected graph</li>
+            <li>Slower than Kruskal's for sparse graphs</li>
+        </ul>
+    </div>
+    
+    <div class="question">Q2. Write a note on Kruskal's Algorithm.</div>
+    <div class="answer">
+        <h4>KRUSKAL'S ALGORITHM</h4>
+        
+        <p><strong>Purpose:</strong> Kruskal's Algorithm finds a Minimum Spanning Tree (MST) for a weighted, connected, undirected graph.</p>
+        
+        <p><strong>Approach:</strong> Greedy algorithm that builds MST by sorting edges by weight and adding them one by one, ensuring no cycles are formed.</p>
+        
+        <h4>Algorithm:</h4>
+        <div class="algorithm">
+ALGORITHM Kruskal(G, w)
+// Constructs MST using Kruskal's algorithm
+// Input: Weighted connected graph G with V vertices, E edges
+// Output: Minimum Spanning Tree T
+
+Initialize:
+    Sort all edges in non-decreasing order of weight
+    Create V disjoint sets, one for each vertex
+    MST = empty set
+    
+For each edge (u, v) in sorted order:
+    if Find(u) ≠ Find(v):        // u and v are in different sets
+        Add edge (u, v) to MST
+        Union(u, v)              // Merge sets containing u and v
+        if MST has V-1 edges:
+            break                // MST is complete
+            
+Return MST
+        </div>
+        
+        <h4>Key Concepts:</h4>
+        <ul>
+            <li><strong>Union-Find Data Structure:</strong> Efficiently track which vertices are in the same component</li>
+            <li><strong>Cycle Detection:</strong> If both endpoints of an edge are in the same set, adding it creates a cycle</li>
+            <li><strong>Edge Selection:</strong> Always pick minimum weight edge that doesn't create a cycle</li>
+        </ul>
+        
+        <h4>Working Steps:</h4>
+        <ol>
+            <li><strong>Sort edges:</strong> Arrange all edges by increasing weight</li>
+            <li><strong>Initialize sets:</strong> Each vertex is its own set</li>
+            <li><strong>Process edges:</strong> Consider each edge in order</li>
+            <li><strong>Check cycle:</strong> Use Union-Find to check if edge creates cycle</li>
+            <li><strong>Add edge:</strong> If no cycle, add to MST and merge sets</li>
+            <li><strong>Stop:</strong> When MST has V-1 edges</li>
+        </ol>
+        
+        <h4>Example:</h4>
+        <p>Same graph as Prim's example with edges:</p>
+        <ul>
+            <li>B-D: 1</li>
+            <li>A-B: 2</li>
+            <li>A-C: 3</li>
+            <li>C-D: 4</li>
+            <li>A-D: 5</li>
+        </ul>
+        
+        <div class="step">
+            <strong>Step 1: Sort edges by weight</strong><br>
+            Sorted order: [B-D:1, A-B:2, A-C:3, C-D:4, A-D:5]
+        </div>
+        
+        <div class="step">
+            <strong>Step 2: Process B-D (weight=1)</strong><br>
+            • Find(B) ≠ Find(D) → No cycle<br>
+            • Add B-D to MST<br>
+            • Union(B, D)<br>
+            • MST edges: {B-D}, Weight: 1
+        </div>
+        
+        <div class="step">
+            <strong>Step 3: Process A-B (weight=2)</strong><br>
+            • Find(A) ≠ Find(B) → No cycle<br>
+            • Add A-B to MST<br>
+            • Union(A, B)<br>
+            • MST edges: {B-D, A-B}, Weight: 3
+        </div>
+        
+        <div class="step">
+            <strong>Step 4: Process A-C (weight=3)</strong><br>
+            • Find(A) ≠ Find(C) → No cycle<br>
+            • Add A-C to MST<br>
+            • Union(A, C)<br>
+            • MST edges: {B-D, A-B, A-C}, Weight: 6<br>
+            • We have V-1 = 3 edges → DONE!
+        </div>
+        
+        <div class="diagram" style="background: #d4edda; border: 3px solid #28a745;">
+            <h4 style="color: #28a745;">MST Result:</h4>
+            <p><strong>Edges:</strong> B-D (1), A-B (2), A-C (3)</p>
+            <p><strong>Total Weight:</strong> 1 + 2 + 3 = 6</p>
+        </div>
+        
+        <h4>Complexity Analysis:</h4>
+        <div class="complexity">
+            <p><strong>Time Complexity:</strong> O(E log E) or O(E log V)</p>
+            <p>• Sorting edges: O(E log E)</p>
+            <p>• Processing edges: O(E α(V))</p>
+            <p>• Where α is inverse Ackermann function (nearly constant)</p>
+            <p><strong>Space Complexity:</strong> O(V + E)</p>
+        </div>
+        
+        <h4>Advantages:</h4>
+        <ul>
+            <li>Simple and easy to implement</li>
+            <li>Works well for sparse graphs</li>
+            <li>Better than Prim's for sparse graphs</li>
+            <li>Can handle disconnected graphs (creates forest)</li>
+        </ul>
+        
+        <h4>Disadvantages:</h4>
+        <ul>
+            <li>Requires sorting all edges</li>
+            <li>Slower than Prim's for dense graphs</li>
+        </ul>
+        
+        <h4>Comparison: Prim's vs Kruskal's:</h4>
+        <table>
+            <tr>
+                <th>Aspect</th>
+                <th>Prim's</th>
+                <th>Kruskal's</th>
+            </tr>
+            <tr>
+                <td>Approach</td>
+                <td>Vertex-based</td>
+                <td>Edge-based</td>
+            </tr>
+            <tr>
+                <td>Starting point</td>
+                <td>Needs starting vertex</td>
+                <td>No starting vertex needed</td>
+            </tr>
+            <tr>
+                <td>Best for</td>
+                <td>Dense graphs</td>
+                <td>Sparse graphs</td>
+            </tr>
+            <tr>
+                <td>Time Complexity</td>
+                <td>O(V²) or O(E log V)</td>
+                <td>O(E log E)</td>
+            </tr>
+            <tr>
+                <td>Data Structure</td>
+                <td>Priority Queue</td>
+                <td>Union-Find</td>
+            </tr>
+        </table>
+    </div>
+    
+    <div class="question">Q3. Explain Dijkstra's Algorithm with an example.</div>
+    <div class="answer">
+        <h4>DIJKSTRA'S ALGORITHM - DETAILED EXPLANATION</h4>
+        
+        <p><strong>Purpose:</strong> Finds the shortest path from a source vertex to all other vertices in a weighted graph with non-negative edge weights.</p>
+        
+        <p><strong>Type:</strong> Greedy algorithm - makes locally optimal choice at each step</p>
+        
+        <h4>Algorithm:</h4>
+        <div class="algorithm">
+ALGORITHM Dijkstra(G, w, s)
+// Finds shortest paths from source s to all vertices
+// Input: Graph G, weight function w, source vertex s
+// Output: Distance array dist[], parent array parent[]
+
+Initialize:
+    For all vertices v:
+        dist[v] = ∞
+        parent[v] = NULL
+        visited[v] = false
+    dist[s] = 0
+    
+While there exist unvisited vertices:
+    u = vertex with minimum dist[] among unvisited vertices
+    Mark u as visited
+    
+    For each unvisited neighbor v of u:
+        if dist[u] + weight(u, v) < dist[v]:
+            dist[v] = dist[u] + weight(u, v)
+            parent[v] = u
+            
+Return dist[], parent[]
+        </div>
+        
+        <h4>Example: Find shortest paths from vertex A</h4>
+        
+        <div class="diagram">
+            <svg width="500" height="300" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="150" r="30" fill="#e74c3c" stroke="#000" stroke-width="3"/>
+                <text x="100" y="158" text-anchor="middle" fill="white" font-size="22" font-weight="bold">A</text>
+                
+                <circle cx="250" cy="80" r="30" fill="#3498db" stroke="#000" stroke-width="3"/>
+                <text x="250" y="88" text-anchor="middle" fill="white" font-size="22" font-weight="bold">B</text>
+                
+                <circle cx="400" cy="150" r="30" fill="#3498db" stroke="#000" stroke-width="3"/>
+                <text x="400" y="158" text-anchor="middle" fill="white" font-size="22" font-weight="bold">C</text>
+                
+                <circle cx="250" cy="220" r="30" fill="#3498db" stroke="#000" stroke-width="3"/>
+                <text x="250" y="228" text-anchor="middle" fill="white" font-size="22" font-weight="bold">D</text>
+                
+                <!-- Edges -->
+                <line x1="125" y1="135" x2="225" y2="95" stroke="#000" stroke-width="2"/>
+                <text x="165" y="105" text-anchor="middle" fill="#e74c3c" font-size="16" font-weight="bold">4</text>
+                
+                <line x1="130" y1="165" x2="220" y2="205" stroke="#000" stroke-width="2"/>
+                <text x="165" y="195" text-anchor="middle" fill="#e74c3c" font-size="16" font-weight="bold">2</text>
+                
+                <line x1="280" y1="80" x2="370" y2="150" stroke="#000" stroke-width="2"/>
+                <text x="335" y="105" text-anchor="middle" fill="#e74c3c" font-size="16" font-weight="bold">3</text>
+                
+                <line x1="250" y1="110" x2="250" y2="190" stroke="#000" stroke-width="2"/>
+                <text x="265" y="155" text-anchor="middle" fill="#e74c3c" font-size="16" font-weight="bold">1</text>
+                
+                <line x1="280" y1="220" x2="370" y2="150" stroke="#000" stroke-width="2"/>
+                <text x="335" y="195" text-anchor="middle" fill="#e74c3c" font-size="16" font-weight="bold">5</text>
+            </svg>
+        </div>
+        
+        <h4>Step-by-Step Execution:</h4>
+        
+        <div class="step">
+            <strong>Initial State:</strong><br>
+            <table>
+                <tr>
+                    <th>Vertex</th>
+                    <th>Distance</th>
+                    <th>Visited</th>
+                    <th>Parent</th>
+                </tr>
+                <tr>
+                    <td>A</td>
+                    <td>0</td>
+                    <td>No</td>
+                    <td>NULL</td>
+                </tr>
+                <tr>
+                    <td>B</td>
+                    <td>∞</td>
+                    <td>No</td>
+                    <td>NULL</td>
+                </tr>
+                <tr>
+                    <td>C</td>
+                    <td>∞</td>
+                    <td>No</td>
+                    <td>NULL</td>
+                </tr>
+                <tr>
+                    <td>D</td>
+                    <td>∞</td>
+                    <td>No</td>
+                    <td>NULL</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="step">
+            <strong>Iteration 1: Visit A (dist=0)</strong><br>
+            • Mark A as visited<br>
+            • Update neighbors:<br>
+            &nbsp;&nbsp;- B: 0 + 4 = 4 (update from ∞)<br>
+            &nbsp;&nbsp;- D: 0 + 2 = 2 (update from ∞)<br>
+            <table>
+                <tr>
+                    <th>Vertex</th>
+                    <th>Distance</th>
+                    <th>Visited</th>
+                    <th>Parent</th>
+                </tr>
+                <tr style="background: #d4edda;">
+                    <td>A</td>
+                    <td>0</td>
+                    <td>Yes</td>
+                    <td>NULL</td>
+                </tr>
+                <tr>
+                    <td>B</td>
+                    <td>4</td>
+                    <td>No</td>
+                    <td>A</td>
+                </tr>
+                <tr>
+                    <td>C</td>
+                    <td>∞</td>
+                    <td>No</td>
+                    <td>NULL</td>
+                </tr>
+                <tr>
+                    <td>D</td>
+                    <td>2</td>
+                    <td>No</td>
+                    <td>A</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="step">
+            <strong>Iteration 2: Visit D (dist=2)</strong><br>
+            • Mark D as visited<br>
+            • Update neighbors:<br>
+            &nbsp;&nbsp;- B: min(4, 2+1) = 3 (update via D)<br>
+            &nbsp;&nbsp;- C: 2 + 5 = 7 (update from ∞)<br>
+            <table>
+                <tr>
+                    <th>Vertex</th>
+                    <th>Distance</th>
+                    <th>Visited</th>
+                    <th>Parent</th>
+                </tr>
+                <tr style="background: #d4edda;">
+                    <td>A</td>
+                    <td>0</td>
+                    <td>Yes</td>
+                    <td>NULL</td>
+                </tr>
+                <tr>
+                    <td>B</td>
+                    <td>3</td>
+                    <td>No</td>
+                    <td>D</td>
+                </tr>
+                <tr>
+                    <td>C</td>
+                    <td>7</td>
+                    <td>No</td>
+                    <td>D</td>
+                </tr>
+                <tr style="background: #d4edda;">
+                    <td>D</td>
+                    <td>2</td>
+                    <td>Yes</td>
+                    <td>A</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="step">
+            <strong>Iteration 3: Visit B (dist=3)</strong><br>
+            • Mark B as visited<br>
+            • Update neighbors:<br>
+            &nbsp;&nbsp;- C: min(7, 3+3) = 6 (update via B)<br>
+            <table>
+                <tr>
+                    <th>Vertex</th>
+                    <th>Distance</th>
+                    <th>Visited</th>
+                    <th>Parent</th>
+                </tr>
+                <tr style="background: #d4edda;">
+                    <td>A</td>
+                    <td>0</td>
+                    <td>Yes</td>
+                    <td>NULL</td>
+                </tr>
+                <tr style="background: #d4edda;">
+                    <td>B</td>
+                    <td>3</td>
+                    <td>Yes</td>
+                    <td>D</td>
+                </tr>
+                <tr>
+                    <td>C</td>
+                    <td>6</td>
+                    <td>No</td>
+                    <td>B</td>
+                </tr>
+                <tr style="background: #d4edda;">
+                    <td>D</td>
+                    <td>2</td>
+                    <td>Yes</td>
+                    <td>A</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="step">
+            <strong>Iteration 4: Visit C (dist=6)</strong><br>
+            • Mark C as visited<br>
+            • All neighbors already visited<br>
+            • Algorithm complete!
+        </div>
+        
+        <div class="diagram" style="background: #d4edda; border: 3px solid #28a745;">
+            <h4 style="color: #28a745;">FINAL SHORTEST PATHS FROM A:</h4>
+            <ul>
+                <li><strong>A to B:</strong> Distance = 3, Path: A → D → B</li>
+                <li><strong>A to C:</strong> Distance = 6, Path: A → D → B → C</li>
+                <li><strong>A to D:</strong> Distance = 2, Path: A → D</li>
+            </ul>
+        </div>
+        
+        <h4>Complexity Analysis:</h4>
+        <div class="complexity">
+            <p><strong>Time Complexity:</strong></p>
+            <p>• With adjacency matrix + array: O(V²)</p>
+            <p>• With adjacency list + binary heap: O((V + E) log V)</p>
+            <p>• With Fibonacci heap: O(E + V log V)</p>
+            <p><strong>Space Complexity:</strong> O(V)</p>
+        </div>
+        
+        <h4>Key Points:</h4>
+        <ul>
+            <li>Always selects unvisited vertex with minimum distance</li>
+            <li>Relaxation: Updates distance if shorter path found</li>
+            <li>Greedy choice: Once vertex is visited, its distance is final</li>
+            <li>Limitation: Does not work with negative edge weights</li>
+        </ul>
+    </div>
+    
+    <div class="question">Q4. Differentiate P, NP, and NP-Complete problems.</div>
+    <div class="answer">
+        <h4>COMPUTATIONAL COMPLEXITY CLASSES</h4>
+        
+        <h4>1. P (Polynomial Time) Problems</h4>
+        <div class="step">
+            <strong>Definition:</strong> Decision problems that can be SOLVED in polynomial time by a deterministic Turing machine.<br>
+            <br>
+            <strong>Characteristics:</strong><br>
+            • Efficiently solvable: O(n^k) for some constant k<br>
+            • Solution can be found quickly<br>
+            • Considered "tractable" problems<br>
+            <br>
+            <strong>Examples:</strong><br>
+            • Sorting (O(n log n))<br>
+            • Searching (O(log n))<br>
+            • Shortest Path (O(V²) or O(E log V))<br>
+            • Minimum Spanning Tree (O(E log V))<br>
+            • Matrix multiplication (O(n³) or better)<br>
+        </div>
+        
+        <h4>2. NP (Nondeterministic Polynomial) Problems</h4>
+        <div class="step">
+            <strong>Definition:</strong> Decision problems for which a solution can be VERIFIED in polynomial time.<br>
+            <br>
+            <strong>Characteristics:</strong><br>
+            • Solution may be hard to find<br>
+            • But easy to verify if given<br>
+            • "Guessing" a solution takes polynomial time to check<br>
+            • All P problems are in NP<br>
+            <br>
+            <strong>Examples:</strong><br>
+            • Traveling Salesman Decision Problem<br>
+            • Graph Coloring<br>
+            • Boolean Satisfiability (SAT)<br>
+            • Hamiltonian Path<br>
+            • Subset Sum<br>
+        </div>
+        
+        <h4>3. NP-Complete Problems</h4>
+        <div class="step">
+            <strong>Definition:</strong> Hardest problems in NP. A problem is NP-Complete if:<br>
+            1. It is in NP (verifiable in polynomial time)<br>
+            2. Every problem in NP can be reduced to it in polynomial time<br>
+            <br>
+            <strong>Characteristics:</strong><br>
+            • No polynomial-time algorithm known<br>
+            • If ANY one is solved in P-time, ALL can be<br>
+            • Fundamental to P vs NP question<br>
+            <br>
+            <strong>Examples:</strong><br>
+            • SAT (Boolean Satisfiability) - first NP-Complete problem<br>
+            • Traveling Salesman Problem (TSP)<br>
+            • Graph Coloring<br>
+            • Knapsack Problem<br>
+            • Vertex Cover<br>
+        </div>
+        
+        <h4>Comparison Table:</h4>
+        <table>
+            <tr>
+                <th>Aspect</th>
+                <th>P</th>
+                <th>NP</th>
+                <th>NP-Complete</th>
+            </tr>
+            <tr>
+                <td><strong>Solution Time</strong></td>
+                <td>Polynomial</td>
+                <td>Unknown</td>
+                <td>No P-time algorithm known</td>
+            </tr>
+            <tr>
+                <td><strong>Verification Time</strong></td>
+                <td>Polynomial</td>
+                <td>Polynomial</td>
+                <td>Polynomial</td>
+            </tr>
+            <tr>
+                <td><strong>Difficulty</strong></td>
+                <td>Easy</td>
+                <td>Varies</td>
+                <td>Hardest in NP</td>
+            </tr>
+            <tr>
+                <td><strong>Tractable?</strong></td>
+                <td>Yes</td>
+                <td>Some are</td>
+                <td>Currently No</td>
+            </tr>
+            <tr>
+                <td><strong>Relationship</strong></td>
+                <td>P ⊆ NP</td>
+                <td>Contains P and NP-Complete</td>
+                <td>NP-Complete ⊆ NP</td>
+            </tr>
+        </table>
+        
+        <h4>Venn Diagram Representation:</h4>
+        <div class="diagram">
+            <svg width="500" height="350" xmlns="http://www.w3.org/2000/svg">
+                <!-- NP Circle -->
+                <circle cx="250" cy="175" r="150" fill="#e3f2fd" stroke="#1976d2" stroke-width="3"/>
+                <text x="250" y="50" text-anchor="middle" font-size="24" font-weight="bold" fill="#1976d2">NP</text>
+                
+                <!-- P Circle -->
+                <circle cx="200" cy="175" r="80" fill="#c8e6c9" stroke="#388e3c" stroke-width="3"/>
+                <text x="150" y="175" text-anchor="middle" font-size="20" font-weight="bold" fill="#388e3c">P</text>
+                
+                <!-- NP-Complete Region -->
+                <circle cx="320" cy="175" r="70" fill="#ffccbc" stroke="#d84315" stroke-width="3"/>
+                <text x="340" y="170" text-anchor="middle" font-size="16" font-weight="bold" fill="#d84315">NP-</text>
+                <text x="340" y="190" text-anchor="middle" font-size="16" font-weight="bold" fill="#d84315">Complete</text>
+                
+                <!-- Question mark -->
+                <text x="250" y="280" text-anchor="middle" font-size="40" font-weight="bold" fill="#e74c3c">?</text>
+                <text x="250" y="310" text-anchor="middle" font-size="14" fill="#666">P = NP?</text>
+            </svg>
+        </div>
+        
+        <h4>The P vs NP Question:</h4>
+        <div class="note">
+            <strong>Million Dollar Question:</strong> Is P = NP?<br>
+            <br>
+            • If P = NP: Every problem with quickly verifiable solution also has quickly findable solution<br>
+            • If P ≠ NP: Some problems are inherently harder to solve than to verify<br>
+            • Most computer scientists believe P ≠ NP<br>
+            • One of the seven Millennium Prize Problems ($1,000,000 reward)
+        </div>
+        
+        <h4>Practical Implications:</h4>
+        <ul>
+            <li><strong>P problems:</strong> Use exact algorithms</li>
+            <li><strong>NP-Complete problems:</strong> Use approximation algorithms or heuristics</li>
+            <li><strong>Reduction:</strong> Proving NP-Completeness helps identify hard problems</li>
+            <li><strong>Real-world:</strong> Many optimization problems are NP-Complete</li>
+        </ul>
+    </div>
+    
+    <div class="question">Q5. Explain Lower Bound arguments.</div>
+    <div class="answer">
+        <h4>LOWER BOUND ARGUMENTS</h4>
+        
+        <p><strong>Definition:</strong> Lower bound is the minimum amount of resources (time, space, comparisons) required to solve a problem in the worst case, regardless of the algorithm used.</p>
+        
+        <h4>Purpose:</h4>
+        <ul>
+            <li>Determine inherent difficulty of a problem</li>
+            <li>Prove that no algorithm can do better than certain complexity</li>
+            <li>Compare algorithm efficiency with theoretical limits</li>
+            <li>Show when an algorithm is optimal</li>
+        </ul>
+        
+        <h4>Types of Lower Bounds:</h4>
+        
+        <div class="step">
+            <strong>1. Trivial Lower Bounds</strong><br>
+            Based on problem's input/output size<br>
+            <br>
+            <strong>Example:</strong> Finding maximum in array of n elements<br>
+            • Must examine all n elements at least once<br>
+            • Lower bound: Ω(n)<br>
+            • Linear search achieves this - optimal!
+        </div>
+        
+        <div class="step">
+            <strong>2. Information-Theoretic Lower Bounds</strong><br>
+            Based on information needed to solve problem<br>
+            <br>
+            <strong>Example:</strong> Comparison-based sorting<br>
+            • n! possible permutations of n elements<br>
+            • Each comparison gives 1 bit of information<br>
+            • Need log₂(n!) ≈ n log n comparisons<br>
+            • Lower bound: Ω(n log n)<br>
+            • Merge Sort, Heap Sort achieve this - optimal!
+        </div>
+        
+        <div class="step">
+            <strong>3. Adversary Arguments</strong><br>
+            Construct worst-case input for any algorithm<br>
+            <br>
+            <strong>Example:</strong> Finding both minimum and maximum<br>
+            • Adversary forces at least 3n/2 - 2 comparisons<br>
+            • Lower bound: Ω(3n/2)
+        </div>
+        
+        <div class="step">
+            <strong>4. Reduction-Based Lower Bounds</strong><br>
+            Reduce known hard problem to target problem<br>
+            <br>
+            <strong>Example:</strong> Element uniqueness<br>
+            • Reduce sorting to element uniqueness<br>
+            • If can check uniqueness in < O(n log n), can sort in < O(n log n)<br>
+            • But sorting has Ω(n log n) lower bound<br>
+            • Therefore, element uniqueness also Ω(n log n)
+        </div>
+        
+        <h4>Classic Lower Bound Proofs:</h4>
+        
+        <div class="algorithm">
+<strong>SORTING LOWER BOUND (Decision Tree Model)</strong>
+
+Theorem: Any comparison-based sorting algorithm requires
+         Ω(n log n) comparisons in the worst case.
+
+Proof:
+1. Decision tree has n! leaves (one for each permutation)
+2. Height h represents worst-case comparisons
+3. Binary tree of height h has at most 2^h leaves
+4. Therefore: 2^h ≥ n!
+5. Taking logarithms: h ≥ log₂(n!)
+6. Using Stirling's approximation: log₂(n!) ≈ n log₂ n
+7. Conclusion: h = Ω(n log n)
+        </div>
+        
+        <h4>Examples with Lower Bounds:</h4>
+        <table>
+            <tr>
+                <th>Problem</th>
+                <th>Lower Bound</th>
+                <th>Optimal Algorithm</th>
+                <th>Complexity</th>
+            </tr>
+            <tr>
+                <td>Finding Maximum</td>
+                <td>Ω(n)</td>
+                <td>Linear Search</td>
+                <td>O(n) ✓</td>
+            </tr>
+            <tr>
+                <td>Comparison Sorting</td>
+                <td>Ω(n log n)</td>
+                <td>Merge Sort</td>
+                <td>O(n log n) ✓</td>
+            </tr>
+            <tr>
+                <td>Matrix Multiplication</td>
+                <td>Ω(n²)</td>
+                <td>Strassen's</td>
+                <td>O(n^2.807)</td>
+            </tr>
+            <tr>
+                <td>Searching Sorted Array</td>
+                <td>Ω(log n)</td>
+                <td>Binary Search</td>
+                <td>O(log n) ✓</td>
+            </tr>
+            <tr>
+                <td>Element Uniqueness</td>
+                <td>Ω(n log n)</td>
+                <td>Sort + Scan</td>
+                <td>O(n log n) ✓</td>
+            </tr>
+        </table>
+        
+        <h4>Significance:</h4>
+        <ul>
+            <li><strong>Algorithm Optimality:</strong> If algorithm matches lower bound, it's optimal</li>
+            <li><strong>Research Direction:</strong> Guides where to focus optimization efforts</li>
+            <li><strong>Impossibility Results:</strong> Proves certain complexity cannot be improved</li>
+            <li><strong>Model Importance:</strong> Lower bounds depend on computational model</li>
+        </ul>
+        
+        <div class="note">
+            <strong>Important:</strong> Lower bounds apply to specific computational models. For example, O(n log n) lower bound for sorting applies only to comparison-based algorithms. Non-comparison sorts like Counting Sort can achieve O(n) in special cases.
+        </div>
+    </div>
+</div>
+
+<div class="page">
+    <h3>10 MARKS QUESTIONS / PROBLEMS</h3>
+    
+    <div class="question">Q1. Using Kruskal's Algorithm, find MST for a given graph with 6 vertices.</div>
+    <div class="answer">
+        <h4>KRUSKAL'S ALGORITHM - COMPLETE SOLUTION</h4>
+        
+        <h4>Given Graph with 6 Vertices (A, B, C, D, E, F):</h4>
+        
+        <div class="diagram">
+            <svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Vertices -->
+                <circle cx="100" cy="100" r="28" fill="#3498db" stroke="#000" stroke-width="3"/>
+                <text x="100" y="108" text-anchor="middle" fill="white" font-size="22" font-weight="bold">A</text>
+                
+                <circle cx="300" cy="100" r="28" fill="#3498db" stroke="#000" stroke-width="3"/>
+                <text x="300" y="108" text-anchor="middle" fill="white" font-size="22" font-weight="bold">B</text>
+                
+                <circle cx="500" cy="100" r="28" fill="#3498db" stroke="#000" stroke-width="3"/>
+                <text x="500" y="108" text-anchor="middle" fill="white" font-size="22" font-weight="bold">C</text>
+                
+                <circle cx="100" cy="300" r="28" fill="#3498db" stroke="#000" stroke-width="3"/>
+                <text x="100" y="308" text-anchor="middle" fill="white" font-size="22" font-weight="bold">D</text>
+                
+                <circle cx="300" cy="300" r="28" fill="#3498db" stroke="#000" stroke-width="3"/>
+                <text x="300" y="308" text-anchor="middle" fill="white" font-size="22" font-weight="bold">E</text>
+                
+                <circle cx="500" cy="300" r="28" fill="#3498db" stroke="#000" stroke-width="3"/>
+                <text x="500" y="308" text-anchor="middle" fill="white" font-size="22" font-weight="bold">F</text>
+                
+                <!-- Edges with weights -->
+                <line x1="128" y1="100" x2="272" y2="100" stroke="#666" stroke-width="2"/>
+                <text x="200" y="90" text-anchor="middle" fill="#e74c3c" font-size="18" font-weight="bold">4</text>
+                
+                <line x1="328" y1="100" x2="472" y2="100" stroke="#666" stroke-width="2"/>
+                <text x="400" y="90" text-anchor="middle" fill="#e74c3c" font-size="18" font-weight="bold">6</text>
+                
+                <line x1="100" y1="128" x2="100" y2="272" stroke="#666" stroke-width="2"/>
+                <text x="85" y="200" text-anchor="middle" fill="#e74c3c" font-size="18" font-weight="bold">3</text>
+                
+                <line x1="300" y1="128" x2="300" y2="272" stroke="#666" stroke-width="2"/>
+                <text x="285" y="200" text-anchor="middle" fill="#e74c3c" font-size="18" font-weight="bold">5</text>
+                
+                <line x1="500" y1="128" x2="500" y2="272" stroke="#666" stroke-width="2"/>
+                <text x="515" y="200" text-anchor="middle" fill="#e74c3c" font-size="18" font-weight="bold">8</text>
+                
+                <line x1="128" y1="300" x2="272" y2="300" stroke="#666" stroke-width="2"/>
+                <text x="200" y="320" text-anchor="middle" fill="#e74c3c" font-size="18" font-weight="bold">2</text>
+                
+                <line x1="328" y1="300" x2="472" y2="300" stroke="#666" stroke-width="2"/>
+                <text x="400" y="320" text-anchor="middle" fill="#e74c3c" font-size="18" font-weight="bold">7</text>
+                
+                <line x1="120" y1="115" x2="280" y2="285" stroke="#666" stroke-width="2"/>
+                <text x="190" y="210" text-anchor="middle" fill="#e74c3c" font-size="18" font-weight="bold">9</text>
+                
+                <line x1="320" y1="115" x2="480" y2="285" stroke="#666" stroke-width="2"/>
+                <text x="410" y="210" text-anchor="middle" fill="#e74c3c" font-size="18" font-weight="bold">10</text>
+            </svg>
+        </div>
+        
+        <h4>Edge List with Weights:</h4>
+        <table>
+            <tr>
+                <th>Edge</th>
+                <th>Weight</th>
+            </tr>
+            <tr><td>D-E</td><td>2</td></tr>
+            <tr><td>A-D</td><td>3</td></tr>
+            <tr><td>A-B</td><td>4</td></tr>
+            <tr><td>B-E</td><td>5</td></tr>
+            <tr><td>B-C</td><td>6</td></tr>
+            <tr><td>E-F</td><td>7</td></tr>
+            <tr><td>C-F</td><td>8</td></tr>
+            <tr><td>A-E</td><td>9</td></tr>
+            <tr><td>B-F</td><td>10</td></tr>
+        </table>
+        
+        <h4>STEP-BY-STEP EXECUTION:</h4>
+        
+        <div class="step">
+            <strong>Step 1: Sort all edges by weight</strong><br>
+            Sorted edges: [D-E:2, A-D:3, A-B:4, B-E:5, B-C:6, E-F:7, C-F:8, A-E:9, B-F:10]<br>
+            <br>
+            <strong>Initialize Union-Find:</strong><br>
+            Each vertex is its own set: {A}, {B}, {C}, {D}, {E}, {F}
+        </div>
+        
+        <div class="step">
+            <strong>Step 2: Process D-E (weight=2)</strong><br>
+            • Find(D) = D, Find(E) = E<br>
+            • D and E are in different sets → No cycle<br>
+            • <span class="highlight">Add D-E to MST</span><br>
+            • Union(D, E) → {A}, {B}, {C}, {D, E}, {F}<br>
+            <br>
+            <strong>MST edges:</strong> {D-E}<br>
+            <strong>Total weight:</strong> 2
+        </div>
+        
+        <div class="step">
+            <strong>Step 3: Process A-D (weight=3)</strong><br>
+            • Find(A) = A, Find(D) = D (representative of {D,E})<br>
+            • A and D are in different sets → No cycle<br>
+            • <span class="highlight">Add A-D to MST</span><br>
+            • Union(A, D) → {A, D, E}, {B}, {C}, {F}<br>
+            <br>
+            <strong>MST edges:</strong> {D-E, A-D}<br>
+            <strong>Total weight:</strong> 5
+        </div>
+        
+        <div class="step">
+            <strong>Step 4: Process A-B (weight=4)</strong><br>
+            • Find(A) = A, Find(B) = B<br>
+            • A and B are in different sets → No cycle<br>
+            • <span class="highlight">Add A-B to MST</span><br>
+            • Union(A, B) → {A, B, D, E}, {C}, {F}<br>
+            <br>
+            <strong>MST edges:</strong> {D-E, A-D, A-B}<br>
+            <strong>Total weight:</strong> 9
+        </div>
+        
+        <div class="step">
+            <strong>Step 5: Process B-E (weight=5)</strong><br>
+            • Find(B) = A (representative), Find(E) = A (representative)<br>
+            • <span style="color: #e74c3c;">B and E are in SAME set → Would create cycle</span><br>
+            • <strong>REJECT this edge</strong><br>
+            <br>
+            <strong>MST edges:</strong> {D-E, A-D, A-B} (unchanged)<br>
+            <strong>Total weight:</strong> 9
+        </div>
+        
+        <div class="step">
+            <strong>Step 6: Process B-C (weight=6)</strong><br>
+            • Find(B) = A, Find(C) = C<br>
+            • B and C are in different sets → No cycle<br>
+            • <span class="highlight">Add B-C to MST</span><br>
+            • Union(B, C) → {A, B, C, D, E}, {F}<br>
+            <br>
+            <strong>MST edges:</strong> {D-E, A-D, A-B, B-C}<br>
+            <strong>Total weight:</strong> 15
+        </div>
+        
+        <div class="step">
+            <strong>Step 7: Process E-F (weight=7)</strong><br>
+            • Find(E) = A, Find(F) = F<br>
+            • E and F are in different sets → No cycle<br>
+            • <span class="highlight">Add E-F to MST</span><br>
+            • Union(E, F) → {A, B, C, D, E, F}<br>
+            <br>
+            <strong>MST edges:</strong> {D-E, A-D, A-B, B-C, E-F}<br>
+            <strong>Total weight:</strong> 22<br>
+            <br>
+            <strong style="color: #28a745;">✓ We have 5 edges for 6 vertices → MST Complete!</strong>
+        </div>
+        
+        <h4>Final MST Visualization:</h4>
+        <div class="diagram">
+            <svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+                <!-- Vertices -->
+                <circle cx="100" cy="100" r="28" fill="#28a745" stroke="#000" stroke-width="3"/>
+                <text x="100" y="108" text-anchor="middle" fill="white" font-size="22" font-weight="bold">A</text>
+                
+                <circle cx="300" cy="100" r="28" fill="#28a745" stroke="#000" stroke-width="3"/>
+                <text x="300" y="108" text-anchor="middle" fill="white" font-size="22" font-weight="bold">B</text>
+                
+                <circle cx="500" cy="100" r="28" fill="#28a745" stroke="#000" stroke-width="3"/>
+                <text x="500" y="108" text-anchor="middle" fill="white" font-size="22" font-weight="bold">C</text>
+                
+                <circle cx="100" cy="300" r="28" fill="#28a745" stroke="#000" stroke-width="3"/>
+                <text x="100" y="308" text-anchor="middle" fill="white" font-size="22" font-weight="bold">D</text>
+                
+                <circle cx="300" cy="300" r="28" fill="#28a745" stroke="#000" stroke-width="3"/>
+                <text x="300" y="308" text-anchor="middle" fill="white" font-size="22" font-weight="bold">E</text>
+                
+                <circle cx="500" cy="300" r="28" fill="#28a745" stroke="#000" stroke-width="3"/>
+                <text x="500" y="308" text-anchor="middle" fill="white" font-size="22" font-weight="bold">F</text>
+                
+                <!-- MST Edges (highlighted) -->
+                <line x1="128" y1="100" x2="272" y2="100" stroke="#28a745" stroke-width="5"/>
+                <text x="200" y="90" text-anchor="middle" fill="white" font-size="18" font-weight="bold" style="text-shadow: 2px 2px 4px #000;">4</text>
+                
+                <line x1="328" y1="100" x2="472" y2="100" stroke="#28a745" stroke-width="5"/>
+                <text x="400" y="90" text-anchor="middle" fill="white" font-size="18" font-weight="bold" style="text-shadow: 2px 2px 4px #000;">6</text>
+                
+                <line x1="100" y1="128" x2="100" y2="272" stroke="#28a745" stroke-width="5"/>
+                <text x="85" y="200" text-anchor="middle" fill="white" font-size="18" font-weight="bold" style="text-shadow: 2px 2px 4px #000;">3</text>
+                
+                <line x1="128" y1="300" x2="272" y2="300" stroke="#28a745" stroke-width="5"/>
+                <text x="200" y="320" text-anchor="middle" fill="white" font-size="18" font-weight="bold" style="text-shadow: 2px 2px 4px #000;">2</text>
+                
+                <line x1="328" y1="300" x2="472" y2="300" stroke="#28a745" stroke-width="5"/>
+                <text x="400" y="320" text-anchor="middle" fill="white" font-size="18" font-weight="bold" style="text-shadow: 2px 2px 4px #000;">7</text>
+                
+                <!-- Rejected edges (shown in light gray) -->
+                <line x1="300" y1="128" x2="300" y2="272" stroke="#ccc" stroke-width="1" stroke-dasharray="5,5"/>
+                <line x1="500" y1="128" x2="500" y2="272" stroke="#ccc" stroke-width="1" stroke-dasharray="5,5"/>
+                <line x1="120" y1="115" x2="280" y2="285" stroke="#ccc" stroke-width="1" stroke-dasharray="5,5"/>
+                <line x1="320" y1="115" x2="480" y2="285" stroke="#ccc" stroke-width="1" stroke-dasharray="5,5"/>
+            </svg>
+        </div>
+        
+        <div class="diagram" style="background: #d4edda; border: 3px solid #28a745;">
+            <h4 style="color: #28a745;">MINIMUM SPANNING TREE RESULT:</h4>
+            <p><strong>Selected Edges (in order):</strong></p>
+            <ol>
+                <li>D-E with weight 2</li>
+                <li>A-D with weight 3</li>
+                <li>A-B with weight 4</li>
+                <li>B-C with weight 6</li>
+                <li>E-F with weight 7</li>
+            </ol>
+            <p><strong>Total MST Weight:</strong> 2 + 3 + 4 + 6 + 7 = <span class="highlight" style="background: #28a745; color: white; padding: 5px 10px;">22</span></p>
+            <p><strong>Rejected Edges:</strong> B-E (5), C-F (8), A-E (9), B-F (10)</p>
+        </div>
+        
+        <h4>Summary Table:</h4>
+        <table>
+            <tr>
+                <th>Step</th>
+                <th>Edge</th>
+                <th>Weight</th>
+                <th>Action</th>
+                <th>Reason</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>D-E</td>
+                <td>2</td>
+                <td>✓ Add</td>
+                <td>No cycle</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>A-D</td>
+                <td>3</td>
+                <td>✓ Add</td>
+                <td>No cycle</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>A-B</td>
+                <td>4</td>
+                <td>✓ Add</td>
+                <td>No cycle</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>B-E</td>
+                <td>5</td>
+                <td>✗ Reject</td>
+                <td>Creates cycle A-B-E-D-A</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>B-C</td>
+                <td>6</td>
+                <td>✓ Add</td>
+                <td>No cycle</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>E-F</td>
+                <td>7</td>
+                <td>✓ Add</td>
+                <td>No cycle - MST complete!</td>
+            </tr>
+        </table>
+        
+        <h4>Complexity Analysis:</h4>
+        <div class="complexity">
+            <p><strong>Time Complexity:</strong> O(E log E)</p>
+            <p>• Sorting edges: O(E log E)</p>
+            <p>• Union-Find operations: O(E α(V)) ≈ O(E)</p>
+            <p><strong>Space Complexity:</strong> O(V + E)</p>
+        </div>
+        
+        <h4>Key Observations:</h4>
+        <ul>
+            <li>For n=6 vertices, MST has exactly n-1 = 5 edges</li>
+            <li>Total weight of MST (22) is minimum possible</li>
+            <li>Edge B-E rejected because it would create cycle</li>
+            <li>Union-Find prevents cycles efficiently</li>
+            <li>MST is not unique - different orderings may give different (but equivalent weight) MSTs</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>
