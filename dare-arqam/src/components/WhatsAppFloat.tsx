@@ -22,6 +22,6 @@ const WhatsAppFloat: React.FC = () => {
     </motion.a>
   );
 };
-
+ 
 export default WhatsAppFloat;
 
